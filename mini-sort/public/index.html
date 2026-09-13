@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Sort - 色水ソート</title>
+    <meta name="description" content="色水を試験管に分けて揃えるソートパズル。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI PUZZLE 038</p>
+                <h1><span>🧪</span> SORT</h1>
+                <p class="subtitle">色を分けて、静かな一手を。</p>
+            </div>
+            <a class="home-button" href="../../index.html">一覧へ</a>
+        </header>
+
+        <section class="stats" aria-label="ゲーム情報">
+            <div><span>手数</span><strong id="moves">0</strong></div>
+            <div><span>ベスト</span><strong id="best">--</strong></div>
+            <button id="reset-button" type="button">↻ リセット</button>
+        </section>
+
+        <p id="message" class="message" role="status">試験管を選んで、色水を注ごう。</p>
+        <section id="board" class="board" aria-label="色水ソート盤面"></section>
+
+        <div class="actions">
+            <button id="undo-button" class="secondary-button" type="button">↶ 一手戻す</button>
+            <button id="new-button" class="primary-button" type="button">新しい問題</button>
+        </div>
+        <p class="rule">同じ色の上にだけ注げます。空の試験管にはどの色でも注げます。</p>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>

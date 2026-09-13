@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Tangram - 図形パズル</title>
+    <meta name="description" content="図形のピースを影に合わせて形を完成させるパズル。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI PUZZLE 040</p>
+                <h1><span>◇</span> TANGRAM</h1>
+                <p class="subtitle">形の記憶を、手のひらで組み立てる。</p>
+            </div>
+            <a class="home-button" href="../../index.html">一覧へ</a>
+        </header>
+
+        <section class="stats" aria-label="ゲーム情報">
+            <div><span>STAGE</span><strong id="stage">1 / 3</strong></div>
+            <div><span>PIECES</span><strong id="pieces">0 / 5</strong></div>
+            <button id="reset-button" type="button">↻ リセット</button>
+        </section>
+
+        <p id="message" class="message" role="status">ピースをドラッグして影に合わせてください。</p>
+        <section id="board" class="board" aria-label="図形パズル盤面">
+            <div class="target-area" id="target-area"></div>
+            <div class="piece-area" id="piece-area"></div>
+        </section>
+
+        <div class="actions">
+            <button id="rotate-button" class="secondary-button" type="button">⟳ 回転</button>
+            <button id="next-button" class="primary-button" type="button" hidden>次のステージ</button>
+        </div>
+        <p class="rule">ピースを選んでドラッグ。回転ボタンかダブルクリックで向きを変えられます。</p>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>

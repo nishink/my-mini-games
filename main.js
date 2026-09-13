@@ -310,6 +310,46 @@ const games = [
         description: "同じ色のジェムを3つ以上並べて消すパズル。4つで矢印ジェム、5つで爆弾ジェムが生成！連鎖コンボで高スコアを狙え。",
         icon: "💎",
         path: "mini-match3/public/index.html"
+    },
+    {
+        id: "mini-sort",
+        title: "Sort",
+        phase: "phase5",
+        description: "色水を試験管に注ぎ分けて、同じ色を揃える整理パズル。Undoとベスト記録にも対応。",
+        icon: "🧪",
+        path: "mini-sort/public/index.html"
+    },
+    {
+        id: "mini-connect",
+        title: "Connect",
+        phase: "phase5",
+        description: "線で繋がった点を一度ずつ巡り、全てを一筆書きで繋ぐロジックパズル。3ステージ収録。",
+        icon: "✦",
+        path: "mini-connect/public/index.html"
+    },
+    {
+        id: "mini-tangram",
+        title: "Tangram",
+        phase: "phase5",
+        description: "図形のピースをドラッグして影に合わせるシルエットパズル。回転と吸着で3ステージに挑戦。",
+        icon: "◇",
+        path: "mini-tangram/public/index.html"
+    },
+    {
+        id: "mini-physics",
+        title: "Physics",
+        phase: "phase6",
+        description: "重力の向きを切り替えて壁を避け、光るゴールへ進む物理パズル。3ステージ収録。",
+        icon: "◈",
+        path: "mini-physics/public/index.html"
+    },
+    {
+        id: "mini-pinball",
+        title: "Pinball",
+        phase: "phase6",
+        description: "左右のフリッパーとバンパーを活用してボールを返し続け、ハイスコアを狙うシンプルピンボール。",
+        icon: "◎",
+        path: "mini-pinball/public/index.html"
     }
 ];
 

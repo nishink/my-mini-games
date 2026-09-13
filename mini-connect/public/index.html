@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Connect - 一筆書きパズル</title>
+    <meta name="description" content="全ての点を一度ずつ通って一筆書きで繋ぐパズル。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI PUZZLE 039</p>
+                <h1><span>✦</span> CONNECT</h1>
+                <p class="subtitle">一筆で、すべての点を巡る。</p>
+            </div>
+            <a class="home-button" href="../../index.html">一覧へ</a>
+        </header>
+
+        <section class="stats" aria-label="ゲーム情報">
+            <div><span>STAGE</span><strong id="stage">1 / 3</strong></div>
+            <div><span>POINTS</span><strong id="points">0 / 5</strong></div>
+            <button id="reset-button" type="button">↻ リセット</button>
+        </section>
+
+        <p id="message" class="message" role="status">好きな点から始めてください。</p>
+        <section id="board" class="board" aria-label="一筆書きパズル盤面">
+            <svg id="edges" aria-hidden="true"></svg>
+            <div id="nodes"></div>
+        </section>
+
+        <div class="actions">
+            <button id="undo-button" class="secondary-button" type="button">↶ 一手戻す</button>
+            <button id="next-button" class="primary-button" type="button" hidden>次のステージ</button>
+        </div>
+        <p class="rule">開始点は自由。線で繋がった隣の点へ進み、同じ点を二度通らずに全て訪れよう。</p>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>
