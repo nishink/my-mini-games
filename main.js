@@ -350,6 +350,46 @@ const games = [
         description: "左右のフリッパーとバンパーを活用してボールを返し続け、ハイスコアを狙うシンプルピンボール。",
         icon: "◎",
         path: "mini-pinball/public/index.html"
+    },
+    {
+        id: "mini-bounce",
+        title: "Bounce",
+        phase: "phase6",
+        description: "パドルでボールを返し続け、ブロックを全滅させてハイスコアを狙うシンプルなブロック崩し。",
+        icon: "◉",
+        path: "mini-bounce/public/index.html"
+    },
+    {
+        id: "mini-hoop",
+        title: "Hoop",
+        phase: "phase6",
+        description: "角度と力を調整して、フリースローを連続で決めるスポーツゲーム。",
+        icon: "🏀",
+        path: "mini-hoop/public/index.html"
+    },
+    {
+        id: "mini-darts",
+        title: "Darts",
+        phase: "phase6",
+        description: "狙いを定めてダーツを投げ、的の中心へ近づける簡単なスコアゲーム。",
+        icon: "🎯",
+        path: "mini-darts/public/index.html"
+    },
+    {
+        id: "mini-pool",
+        title: "Pool",
+        phase: "phase6",
+        description: "手球の角度とパワーを読み、反射と摩擦を使ってCPUより先に自分の球を落とすビリヤード。",
+        icon: "🎱",
+        path: "mini-pool/public/index.html"
+    },
+    {
+        id: "mini-bowling",
+        title: "Bowling",
+        phase: "phase6",
+        description: "ライン、パワー、左右のスピンを決めて10本のピンを倒す5フレームのボウリング。",
+        icon: "🎳",
+        path: "mini-bowling/public/index.html"
     }
 ];
 

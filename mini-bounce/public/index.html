@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Bounce - ブロック崩し</title>
+    <meta name="description" content="パドルでボールを跳ね返し、ブロックを全滅させるミニブロック崩し。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI BOUNCE 043</p>
+                <h1><span>◉</span> BOUNCE</h1>
+                <p class="subtitle">ボールを弾いて、壁を壊せ。</p>
+            </div>
+            <a class="home-button" href="../../index.html">一覧へ</a>
+        </header>
+
+        <section class="stats" aria-label="ゲーム情報">
+            <div><span>SCORE</span><strong id="score">0</strong></div>
+            <div><span>LIVES</span><strong id="lives">3</strong></div>
+            <div><span>BEST</span><strong id="best">0</strong></div>
+            <button id="reset-button" type="button">↻ リセット</button>
+        </section>
+
+        <p id="message" class="message" role="status">STARTでボールを飛ばそう。左右をうまく使ってブロックを削除。</p>
+        <section class="board" aria-label="ブロック崩し盤面">
+            <canvas id="game-canvas" width="960" height="540"></canvas>
+        </section>
+
+        <div class="controls" aria-label="操作">
+            <button type="button" data-direction="left" aria-label="左へ動かす">◀</button>
+            <button id="start-button" class="primary-button" type="button">START</button>
+            <button type="button" data-direction="right" aria-label="右へ動かす">▶</button>
+        </div>
+
+        <p class="rule">パドルでボールを跳ね返し、全ブロックを破壊してスコアを伸ばそう。壁に当たるとライフが減る。</p>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

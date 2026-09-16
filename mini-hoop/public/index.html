@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Hoop - フリースロー</title>
+    <meta name="description" content="カゴの位置を見極めて、ショットの角度と力を決めるミニバスケ。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI HOOP 044</p>
+                <h1><span>🏀</span> HOOP</h1>
+                <p class="subtitle">視線と力を合わせて、シュートを決めろ。</p>
+            </div>
+            <a class="home-button" href="../../index.html">一覧へ</a>
+        </header>
+
+        <section class="stats" aria-label="ゲーム情報">
+            <div><span>SCORE</span><strong id="score">0</strong></div>
+            <div><span>STREAK</span><strong id="streak">0</strong></div>
+            <div><span>BEST</span><strong id="best">0</strong></div>
+            <button id="reset-button" type="button">↻ リセット</button>
+        </section>
+
+        <p id="message" class="message" role="status">キャンバスをクリックして目標を決めてから、SHOOTで投げよう。</p>
+        <section class="board" aria-label="バスケットボール盤面">
+            <canvas id="game-canvas" width="960" height="560"></canvas>
+        </section>
+
+        <div class="controls" aria-label="操作">
+            <button id="shoot-button" class="primary-button" type="button">SHOOT</button>
+        </div>
+
+        <p class="rule">狙った位置へボールを飛ばして、連続で入れるほど高得点。ゴールに当たるとスコアが加算される。</p>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

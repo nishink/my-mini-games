@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Bowling - ボウリング</title>
+    <meta name="description" content="ライン、パワー、スピンを決めてピンを倒すミニボウリング。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI BOWLING 047</p>
+                <h1>LANE CONTROL</h1>
+                <p class="subtitle">ライン、パワー、スピンでピンをなぎ倒せ。</p>
+            </div>
+            <a class="home-button" href="../../index.html">一覧へ</a>
+        </header>
+
+        <section class="scorebar" aria-label="ゲーム情報">
+            <div class="stat"><span>FRAME</span><strong id="frame-label">1 / 5</strong></div>
+            <div class="stat"><span>ROLL</span><strong id="roll-label">1 / 2</strong></div>
+            <div class="stat score-stat"><span>SCORE</span><strong id="score-label">0</strong></div>
+            <div class="stat"><span>POWER</span><strong id="power-label">0%</strong></div>
+            <button id="reset-button" type="button" aria-label="リセット">↻</button>
+        </section>
+
+        <p id="message" class="message" role="status">レーンを左右に動かして狙い、長押しして投げよう。</p>
+        <section class="lane-wrap" aria-label="ボウリングレーン">
+            <canvas id="game-canvas" width="720" height="760"></canvas>
+        </section>
+        <div class="controls" aria-label="スピン操作">
+            <button id="spin-left" type="button">↶ 左スピン</button>
+            <span id="spin-label">NO SPIN</span>
+            <button id="spin-right" type="button">右スピン ↷</button>
+        </div>
+        <p class="rule">レーン上で狙いを決め、押してパワーを溜めて離す。強いスピンは曲がるが、溝にも近づく。</p>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>

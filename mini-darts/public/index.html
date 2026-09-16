@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Darts - ダーツ</title>
+    <meta name="description" content="タイムと角度を見極めてダーツを狙い撃つミニゲーム。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI DARTS 045</p>
+                <h1><span>🎯</span> DARTS</h1>
+                <p class="subtitle">動くカーソルが中心を通る瞬間に投げろ。</p>
+            </div>
+            <a class="home-button" href="../../index.html">一覧へ</a>
+        </header>
+
+        <section class="stats" aria-label="ゲーム情報">
+            <div><span>SCORE</span><strong id="score">0</strong></div>
+            <div><span>THROWS</span><strong id="throws">0</strong></div>
+            <div><span>BEST</span><strong id="best">0</strong></div>
+            <button id="reset-button" type="button">↻ リセット</button>
+        </section>
+
+        <p id="message" class="message" role="status">画面をタップして、ぴったりのタイミングで投げよう。</p>
+        <section class="board" aria-label="ダーツ盤面">
+            <canvas id="game-canvas" width="960" height="560"></canvas>
+        </section>
+
+        <div class="controls" aria-label="操作">
+            <button id="throw-button" class="primary-button" type="button">THROW NOW</button>
+        </div>
+
+        <p class="rule">照準は自動で動く。カーソルが中心に重なった瞬間に THROW NOW。狙うのは位置ではなく、投げるタイミングだ。</p>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

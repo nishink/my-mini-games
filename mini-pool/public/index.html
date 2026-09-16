@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Pool - ビリヤード</title>
+    <meta name="description" content="反射とパワーを読んで球を落とす1対1のミニビリヤード。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI POOL 046</p>
+                <h1>POOL TABLE</h1>
+                <p class="subtitle">角度と摩擦を読んで、先に自分の球を沈めろ。</p>
+            </div>
+            <a class="home-button" href="../../index.html">一覧へ</a>
+        </header>
+
+        <section class="scorebar" aria-label="ゲーム情報">
+            <div class="score-card player-card"><span>YOU / BLUE</span><strong id="player-score">0 / 4</strong></div>
+            <div class="turn-card"><span id="turn-label">YOUR TURN</span><strong id="power-label">POWER 0%</strong></div>
+            <div class="score-card cpu-card"><span>CPU / RED</span><strong id="cpu-score">0 / 4</strong></div>
+            <button id="reset-button" type="button" aria-label="リセット">↻</button>
+        </section>
+
+        <p id="message" class="message" role="status">手球から見たい方向へポインターを置き、押して溜めて離そう。</p>
+        <section class="table-wrap" aria-label="ビリヤード台">
+            <canvas id="game-canvas" width="960" height="560"></canvas>
+        </section>
+        <p class="rule">青い球を先に4個落とせば勝利。強く打ちすぎると手球がポケットに落ちる。</p>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>

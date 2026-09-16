@@ -1,0 +1,180 @@
+:root {
+    --ink: #edf7ff;
+    --muted: #9bb8d8;
+    --paper: #111827;
+    --panel: rgba(10, 18, 29, 0.94);
+    --line: rgba(255,255,255,0.12);
+    --accent: #7dd3fc;
+    --accent-strong: #38bdf8;
+    --pink: #f472b6;
+    --gold: #fbbf24;
+    --green: #34d399;
+    --shadow: 0 24px 64px rgba(0,0,0,0.58);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-image:
+        radial-gradient(at 15% 20%, rgba(56,189,248,0.12), transparent 42%),
+        radial-gradient(at 82% 80%, rgba(168,85,247,0.08), transparent 34%);
+}
+button, a { font: inherit; }
+button { cursor: pointer; }
+
+.game-shell {
+    width: min(100% - 28px, 980px);
+    margin: 22px auto;
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 7vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, #a78bfa, #7dd3fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h1 span { color: var(--accent); font-size: 0.66em; vertical-align: 0.12em; }
+.subtitle { margin: 14px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+.home-button, .primary-button, #reset-button {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    color: var(--ink);
+    text-decoration: none;
+    transition: 0.18s ease;
+}
+
+.home-button:hover, #reset-button:hover { border-color: var(--accent); background: rgba(255,255,255,0.08); }
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 14px;
+    flex-wrap: wrap;
+}
+
+.stats > div {
+    min-width: 110px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+}
+
+.stats span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.stats strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 1.18rem;
+}
+
+#reset-button {
+    margin-left: auto;
+    padding: 10px 14px;
+    font-weight: 700;
+}
+
+.message {
+    min-height: 28px;
+    margin: 0 0 18px;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.board {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.03);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: linear-gradient(180deg, rgba(13, 20, 31, 0.95), rgba(18, 26, 39, 0.85));
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.primary-button {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--accent-strong), #8b5cf6);
+    color: white;
+    min-width: 180px;
+    height: 48px;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.primary-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.primary-button:hover:not(:disabled) { filter: brightness(1.08); }
+
+.rule {
+    margin: 20px auto 0;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .game-shell { width: min(100% - 18px, 980px); padding: 18px; }
+    .game-header { align-items: center; }
+    .stats { margin-top: 24px; }
+    .stats > div { min-width: 86px; padding: 8px 10px; }
+    .primary-button { min-width: 140px; }
+    #reset-button { padding: 8px 10px; }
+}
