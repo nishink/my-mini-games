@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mini Bomber - ネオン・ボマー・クラッシュ (Neon Bomber Arena)</title>
+    <meta name="description" content="爆弾を設置してブロックを破壊し、道を切り開け！敵ドローンを爆風に巻き込んで全滅させるクラシック・グリッドボムアクション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI BOMBER 065</p>
+                <h1>NEON BOMBER ARENA</h1>
+                <p class="subtitle">爆弾を仕掛けて道を切り開け！連鎖爆発で敵を殲滅するグリッドアクション</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <button id="pause-btn" class="icon-button" type="button" aria-label="ポーズ" title="一時停止">⏸️</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="ゲームステータス">
+            <div class="stat-card">
+                <span>STAGE</span>
+                <strong id="stage-label">1</strong>
+            </div>
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>TIME</span>
+                <strong id="time-label">120</strong>
+            </div>
+            <div class="stat-card">
+                <span>ENEMIES</span>
+                <strong id="enemies-label">3</strong>
+            </div>
+            <div class="stat-card">
+                <span>POWER</span>
+                <strong id="power-label">💣1 🔥1</strong>
+            </div>
+        </section>
+
+        <!-- ゲーム画面キャンバス -->
+        <div class="canvas-wrapper">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="900" height="660"></canvas>
+                
+                <!-- スタートオーバーレイ -->
+                <div id="start-overlay" class="overlay active">
+                    <div class="modal">
+                        <div class="modal-badge">GRID ACTION</div>
+                        <h2>NEON BOMBER</h2>
+                        <p class="desc">爆弾を置いてブロックを壊し、アイテムを回収！迷路の敵ドローンを全滅させて脱出ポータルへ進め！自爆に注意！</p>
+                        
+                        <div class="controls-guide">
+                            <div class="guide-item">
+                                <span class="key-badge">W / A / S / D (矢印キー)</span>
+                                <span class="guide-action">4方向移動</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">SPACE / Enter</span>
+                                <span class="guide-action">爆弾設置 (約2.4秒後に爆発)</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">💣 / 🔥 / 👟 / 🛡️</span>
+                                <span class="guide-action">ブロック破壊でアイテム出現！</span>
+                            </div>
+                        </div>
+
+                        <div class="high-score-display">
+                            <span>MAX STAGE: <strong id="start-max-stage">STAGE 1</strong></span>
+                            <span>HIGH SCORE: <strong id="start-high-score">0</strong></span>
+                        </div>
+
+                        <button id="start-btn" class="primary-btn">BATTLE START</button>
+                    </div>
+                </div>
+
+                <!-- ステージクリアオーバーレイ -->
+                <div id="clear-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border-color: #10b981;">STAGE COMPLETE</div>
+                        <h2>ARENA CLEARED!</h2>
+                        <p class="desc">エリア内の敵ドローンを全滅させ、ポータルを脱出しました！</p>
+                        
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>タイムボーナス</span>
+                                <strong id="res-clear-time">+0</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>現在のスコア</span>
+                                <strong id="res-clear-score">0</strong>
+                            </div>
+                        </div>
+
+                        <button id="next-stage-btn" class="primary-btn">NEXT STAGE</button>
+                    </div>
+                </div>
+
+                <!-- ポーズオーバーレイ -->
+                <div id="pause-overlay" class="overlay">
+                    <div class="modal">
+                        <h2>PAUSED</h2>
+                        <p>一時停止中</p>
+                        <div class="modal-buttons">
+                            <button id="resume-btn" class="primary-btn">再開</button>
+                            <button id="restart-from-pause-btn" class="secondary-btn">リトライ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ゲームオーバーオーバーレイ -->
+                <div id="gameover-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge alert">SYSTEM OVERHEAT</div>
+                        <h2>GAME OVER</h2>
+                        <p class="desc" id="gameover-cause">爆風に巻き込まれたか、敵ドローンに接触しました。</p>
+
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>到達ステージ</span>
+                                <strong id="res-stage">STAGE 1</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>最終スコア</span>
+                                <strong id="res-score">0</strong>
+                            </div>
+                        </div>
+
+                        <div id="new-record-badge" class="new-record" style="display:none;">🏆 NEW RECORD!</div>
+
+                        <div class="modal-buttons">
+                            <button id="retry-btn" class="primary-btn">TRY AGAIN</button>
+                            <a class="secondary-btn" href="../../index.html">一覧へ戻る</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- タッチ / モバイル用オンスクリーンコントローラー -->
+                <div class="touch-controls">
+                    <div class="dpad">
+                        <button id="btn-up" class="dpad-btn dpad-up" type="button">▲</button>
+                        <div class="dpad-middle">
+                            <button id="btn-left" class="dpad-btn dpad-left" type="button">◀</button>
+                            <div class="dpad-center"></div>
+                            <button id="btn-right" class="dpad-btn dpad-right" type="button">▶</button>
+                        </div>
+                        <button id="btn-down" class="dpad-btn dpad-down" type="button">▼</button>
+                    </div>
+                    <button id="btn-bomb" class="touch-btn touch-bomb" type="button">
+                        <span class="touch-icon">💣</span>
+                        <span>BOMB</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- フッター情報 -->
+        <footer class="game-footer">
+            <p>⌨️ 操作: [WASD / 矢印キー] 移動 | [SPACE / Enter] 爆弾設置 | [P/ESC] ポーズ</p>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

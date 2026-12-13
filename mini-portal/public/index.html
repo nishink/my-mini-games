@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mini Portal - ネオン・ポータル・ラボ (Neon Portal Lab)</title>
+    <meta name="description" content="青とオレンジのワープポータルを撃ち込み、運動量保存とギミックを駆使してテストチェンバーを突破するパズルアクション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI PORTAL 066</p>
+                <h1>NEON PORTAL LAB</h1>
+                <p class="subtitle">2つのワープ空間を繋ぎ、物理法則と仕掛けを突破するパズルアクション</p>
+            </div>
+            <div class="header-actions">
+                <button id="restart-stage-btn" class="icon-button" type="button" aria-label="ステージリセット" title="リスタート [R]">🔄</button>
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <button id="pause-btn" class="icon-button" type="button" aria-label="ポーズ" title="一時停止">⏸️</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <section class="scorebar" aria-label="チェンバーステータス">
+            <div class="stat-card">
+                <span>CHAMBER</span>
+                <strong id="stage-label">1 / 8</strong>
+            </div>
+            <div class="stat-card">
+                <span>PORTALS</span>
+                <strong id="portals-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>TIME</span>
+                <strong id="time-label">0.0s</strong>
+            </div>
+            <div class="stat-card">
+                <span>GUN COLOR</span>
+                <strong id="gun-label" class="gun-blue">BLUE / ORANGE</strong>
+            </div>
+            <div class="stat-card">
+                <span>BEST CLEARED</span>
+                <strong id="best-label">0 / 8</strong>
+            </div>
+        </section>
+
+        <div class="canvas-wrapper">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="960" height="540"></canvas>
+
+                <!-- スタートオーバーレイ -->
+                <div id="start-overlay" class="overlay active">
+                    <div class="modal">
+                        <div class="modal-badge">PORTAL PUZZLE ACTION</div>
+                        <h2>NEON PORTAL LAB</h2>
+                        <p class="desc">白い壁に青とオレンジのポータルを開き、空間を繋ごう！落下スピードを保った「フリング」やキューブ・レーザーを駆使して全8チェンバーを攻略せよ。</p>
+
+                        <div class="controls-guide">
+                            <div class="guide-item">
+                                <span class="key-badge">A / D (← / →) & W / SPACE</span>
+                                <span class="guide-action">移動 ＆ ジャンプ</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">左クリック(Q) / 右クリック(E)</span>
+                                <span class="guide-action">青ポータル / オレンジポータル発射</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">F / Shift / R</span>
+                                <span class="guide-action">キューブを持つ・置く / リスタート</span>
+                            </div>
+                        </div>
+
+                        <div class="high-score-display">
+                            <span>CLEARED CHAMBERS: <strong id="start-best-stage">0 / 8</strong></span>
+                            <span>BEST TOTAL TIME: <strong id="start-best-time">--</strong></span>
+                        </div>
+
+                        <button id="start-btn" class="primary-btn">ENTER CHAMBER</button>
+                    </div>
+                </div>
+
+                <!-- ステージクリアオーバーレイ -->
+                <div id="clear-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge success">CHAMBER COMPLETE</div>
+                        <h2 id="clear-title">TEST PASSED!</h2>
+                        <p class="desc" id="clear-desc">見事に空間を繋ぎ、出口ゲートへ到達しました。</p>
+
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>クリアタイム</span>
+                                <strong id="res-clear-time">0.0s</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>ポータル使用回数</span>
+                                <strong id="res-clear-portals">0</strong>
+                            </div>
+                        </div>
+
+                        <button id="next-stage-btn" class="primary-btn">NEXT CHAMBER</button>
+                    </div>
+                </div>
+
+                <!-- ポーズオーバーレイ -->
+                <div id="pause-overlay" class="overlay">
+                    <div class="modal">
+                        <h2>PAUSED</h2>
+                        <p>実験一時停止中</p>
+                        <div class="modal-buttons">
+                            <button id="resume-btn" class="primary-btn">再開</button>
+                            <button id="restart-from-pause-btn" class="secondary-btn">リトライ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 全クリアオーバーレイ -->
+                <div id="victory-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge success">ALL TESTS COMPLETED</div>
+                        <h2>LAB MASTERED!</h2>
+                        <p class="desc">全8つのテストチェンバーを完全攻略しました！素晴らしい空間把握能力です。</p>
+
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>トータルタイム</span>
+                                <strong id="res-total-time">0.0s</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>総ポータル数</span>
+                                <strong id="res-total-portals">0</strong>
+                            </div>
+                        </div>
+
+                        <div id="new-record-badge" class="new-record" style="display:none;">🏆 NEW RECORD!</div>
+
+                        <div class="modal-buttons">
+                            <button id="replay-all-btn" class="primary-btn">最初から挑戦</button>
+                            <a class="secondary-btn" href="../../index.html">一覧へ戻る</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- タッチコントローラー -->
+                <div class="touch-controls">
+                    <div class="touch-left">
+                        <button id="btn-left" class="touch-pad-btn" type="button">◀</button>
+                        <button id="btn-right" class="touch-pad-btn" type="button">▶</button>
+                    </div>
+                    <div class="touch-right">
+                        <button id="btn-cube" class="touch-action-btn cube" type="button">CUBE</button>
+                        <button id="btn-color" class="touch-action-btn blue-mode" type="button">BLUE</button>
+                        <button id="btn-jump" class="touch-action-btn jump" type="button">JUMP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            <p>⌨️ [A/D] 移動 | [W/SPACE] ジャンプ | [左クリック/Q] 青ポータル | [右クリック/E] オレンジポータル | [F] キューブ | [R] リセット</p>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

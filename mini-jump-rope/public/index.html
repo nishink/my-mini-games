@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mini Jump Rope - ネオン・ビート・スキッパー (Neon Beat Skipper)</title>
+    <meta name="description" content="ビートに合わせて光のロープを飛び越えろ！BPM加速や逆回転・ダブルダッチを攻略するリズム縄跳びアクション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI JUMP ROPE 070</p>
+                <h1>NEON BEAT SKIPPER</h1>
+                <p class="subtitle">音楽のビートに合わせて光のロープを飛び越えるハイテンション・リズム縄跳び</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え">🔊</button>
+                <button id="pause-btn" class="icon-button" type="button" aria-label="ポーズ">⏸️</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <section class="scorebar" aria-label="ゲームステータス">
+            <div class="stat-card">
+                <span>SKIPS</span>
+                <strong id="skips-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>COMBO</span>
+                <strong id="combo-label">0x</strong>
+            </div>
+            <div class="stat-card">
+                <span>BPM</span>
+                <strong id="bpm-label">96</strong>
+            </div>
+            <div class="stat-card">
+                <span>LIFE</span>
+                <strong id="hp-label">❤️❤️❤️</strong>
+            </div>
+        </section>
+
+        <div class="canvas-wrapper">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="880" height="520"></canvas>
+
+                <!-- スタートオーバーレイ -->
+                <div id="start-overlay" class="overlay active">
+                    <div class="modal">
+                        <div class="modal-badge">RHYTHM TIMING ACTION</div>
+                        <h2>NEON BEAT SKIPPER</h2>
+                        <p class="desc">ビートに合わせて光のロープをジャンプ！ジャストタイミングで跳べば「PERFECT」でフィーバー突入！加速や逆回転・ダブルダッチを乗り越えろ！</p>
+
+                        <div class="controls-guide">
+                            <div class="guide-item">
+                                <span class="key-badge">SPACE / W / ↑ / タップ</span>
+                                <span class="guide-action">ビートに合わせてジャンプ！</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">PERFECT / GREAT</span>
+                                <span class="guide-action">足元リングが重なる瞬間に跳ぶと高得点</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">⚡ ギミック予告</span>
+                                <span class="guide-action">逆回転(REVERSE)や2本縄(DOUBLE)に注意！</span>
+                            </div>
+                        </div>
+
+                        <div class="high-score-display">
+                            <span>BEST SKIPS: <strong id="start-best-skips">0</strong></span>
+                            <span>HIGH SCORE: <strong id="start-high-score">0</strong></span>
+                        </div>
+
+                        <button id="start-btn" class="primary-btn">DROP THE BEAT</button>
+                    </div>
+                </div>
+
+                <!-- ポーズオーバーレイ -->
+                <div id="pause-overlay" class="overlay">
+                    <div class="modal">
+                        <h2>PAUSED</h2>
+                        <p>リズム一時停止中</p>
+                        <div class="modal-buttons">
+                            <button id="resume-btn" class="primary-btn">再開</button>
+                            <button id="restart-from-pause-btn" class="secondary-btn">リトライ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ゲームオーバーオーバーレイ -->
+                <div id="gameover-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge alert">ROPE TRIPPED</div>
+                        <h2>FINISH!</h2>
+                        <p class="desc">ナイスリズム！さらに速いビートの連続記録を目指そう！</p>
+
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>跳んだ回数</span>
+                                <strong id="res-skips">0</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>最大コンボ</span>
+                                <strong id="res-combo">0</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>到達BPM</span>
+                                <strong id="res-bpm">96</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>最終スコア</span>
+                                <strong id="res-score">0</strong>
+                            </div>
+                        </div>
+
+                        <div id="new-record-badge" class="new-record" style="display:none;">🏆 NEW RECORD!</div>
+
+                        <div class="modal-buttons">
+                            <button id="retry-btn" class="primary-btn">PLAY AGAIN</button>
+                            <a class="secondary-btn" href="../../index.html">一覧へ戻る</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            <p>⌨️ [SPACE / W / ↑ / クリック・タップ] ジャンプ | [P/ESC] ポーズ</p>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

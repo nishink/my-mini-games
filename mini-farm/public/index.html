@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Farm - 簡易農園</title>
+    <meta name="description" content="作物を育てて収穫・出荷！畑を拡張してのどかな農園を発展させる農園経営シミュレーション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI FARM 052</p>
+                <h1>HARVEST GROVE</h1>
+                <p class="subtitle">種をまき、水をやり、豊かに実った作物を収穫して農園を広げよう！</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="農園ステータス">
+            <div class="stat-card">
+                <span>GOLD</span>
+                <strong id="gold-label">💰 60 G</strong>
+            </div>
+            <div class="stat-card">
+                <span>WEATHER</span>
+                <strong id="weather-label">☀️ 快晴</strong>
+            </div>
+            <div class="stat-card">
+                <span>HARVEST</span>
+                <strong id="harvest-label">🧺 0 収穫</strong>
+            </div>
+            <div class="stat-card">
+                <span>RANK</span>
+                <strong id="rank-label">🌱 開拓農民</strong>
+            </div>
+            <button id="reset-button" class="icon-button reset-btn" type="button" aria-label="リセット" title="最初からやり直す">↻</button>
+        </section>
+
+        <!-- メッセージ -->
+        <p id="message" class="message" role="status">種を選んで耕した畑にまき、ジョウロで水をあげて育てよう！</p>
+
+        <!-- メイン農園エリア -->
+        <div class="farm-layout">
+            <!-- 左側: 種＆道具ツールパレット -->
+            <section class="panel tools-panel" aria-label="農具と種">
+                <div class="panel-header">
+                    <h2>道具＆作物の種</h2>
+                </div>
+
+                <div class="tool-section">
+                    <span class="section-title">作業道具</span>
+                    <div class="tools-grid">
+                        <button class="tool-btn active" data-tool="water" id="tool-water">
+                            <span class="t-icon">🚿</span>
+                            <span class="t-name">水やり</span>
+                        </button>
+                        <button class="tool-btn" data-tool="harvest" id="tool-harvest">
+                            <span class="t-icon">🧤</span>
+                            <span class="t-name">収穫</span>
+                        </button>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="action-btn" id="water-all-btn">🚿 まとめて水やり</button>
+                        <button class="action-btn" id="harvest-all-btn">🧺 まとめて収穫</button>
+                    </div>
+                </div>
+
+                <div class="seed-section">
+                    <span class="section-title">作物の種を選択</span>
+                    <div class="seeds-list" id="seeds-list">
+                        <!-- JSで動的生成 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 中央: 畑（ファームグリッド） -->
+            <section class="panel field-panel" aria-label="農地">
+                <div class="field-container">
+                    <div class="field-grid size-3" id="field-grid">
+                        <!-- JSで動的生成 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右側: 出荷＆アップグレード -->
+            <section class="panel management-panel" aria-label="出荷と設備強化">
+                <div class="tab-switcher">
+                    <button class="tab-btn active" id="tab-shipping-btn">📦 出荷箱</button>
+                    <button class="tab-btn" id="tab-upgrades-btn">🏡 設備強化</button>
+                </div>
+
+                <!-- 出荷コンテナ -->
+                <div class="tab-content active" id="shipping-content">
+                    <div class="shipping-box" id="shipping-box">
+                        <div class="shipping-header">
+                            <span>収穫カゴの在庫</span>
+                            <button class="ship-all-btn" id="ship-all-btn" disabled>一括出荷</button>
+                        </div>
+                        <div class="shipping-list" id="shipping-list">
+                            <!-- JSで動的生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- アップグレードコンテナ -->
+                <div class="tab-content" id="upgrades-content">
+                    <div class="upgrades-list" id="upgrades-list">
+                        <!-- JSで動的生成 -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>

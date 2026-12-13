@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Skate - スケートボード</title>
+    <meta name="description" content="障害物を跳び越え、空中でトリックを決めろ！タイミングとコンボを競うストリートスケート。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI SKATE 050</p>
+                <h1>STREET TRICKS</h1>
+                <p class="subtitle">障害物をジャンプでかわし、空中でトリックをキメて着地せよ！</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- スコア・ステータスバー -->
+        <section class="scorebar" aria-label="ゲーム情報">
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0</strong>
+            </div>
+            <div class="stat-card combo-card">
+                <span>COMBO</span>
+                <strong id="combo-label">x1.0</strong>
+            </div>
+            <div class="stat-card">
+                <span>DISTANCE</span>
+                <strong id="distance-label">0 m</strong>
+            </div>
+            <div class="stat-card lives-card">
+                <span>LIVES</span>
+                <div class="lives" id="lives-display">
+                    <span>❤️</span><span>❤️</span><span>❤️</span>
+                </div>
+            </div>
+            <button id="reset-button" class="icon-button reset-btn" type="button" aria-label="リセット" title="最初からやり直す">↻</button>
+        </section>
+
+        <!-- メッセージ -->
+        <p id="message" class="message" role="status">READY? [SPACE] または [JUMP] でジャンプしてスタート！</p>
+
+        <!-- ゲーム画面キャンバス -->
+        <section class="viewport-wrap" aria-label="スケートビューポート">
+            <canvas id="game-canvas" width="800" height="460"></canvas>
+            
+            <!-- トリックポップアップ -->
+            <div id="trick-popup" class="trick-popup hidden">
+                <span id="trick-name">KICKFLIP!</span>
+                <strong id="trick-score">+300</strong>
+            </div>
+        </section>
+
+        <!-- アクションボタン操作パネル -->
+        <div class="controls-panel" aria-label="操作パネル">
+            <div class="jump-col">
+                <button id="jump-btn" class="action-btn jump-btn" type="button">
+                    <span class="btn-icon">🛹</span>
+                    <span class="btn-text">JUMP / OLLIE<br><small>[SPACE] 長押しで大ジャンプ</small></span>
+                </button>
+            </div>
+
+            <div class="tricks-col">
+                <p class="trick-hint">空中専用トリック (AIR TRICKS):</p>
+                <div class="trick-buttons">
+                    <button class="trick-btn" data-trick="kickflip" type="button">
+                        <span class="key-tag">↑</span>
+                        <strong>KICKFLIP</strong>
+                        <small>+300</small>
+                    </button>
+                    <button class="trick-btn" data-trick="shuvit" type="button">
+                        <span class="key-tag">→</span>
+                        <strong>360 SHUVIT</strong>
+                        <small>+450</small>
+                    </button>
+                    <button class="trick-btn" data-trick="indy" type="button">
+                        <span class="key-tag">↓</span>
+                        <strong>INDY GRAB</strong>
+                        <small>+600</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <p class="rule-hint">💡 <b>操作</b>: [SPACE] または [JUMPボタン] でジャンプ。空中にいる間に [矢印キー (↑/→/↓)] または技ボタンでトリック発動！着地までに回転を完了させて「LANDED!」を狙おう。レールに乗ると自動でGRIND（連続得点）！</p>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

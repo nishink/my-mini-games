@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Soccer - PK戦</title>
+    <meta name="description" content="緊迫のPK戦！キッカーとキーパーのタイミングと駆け引きを制して勝利をつかめ。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI SOCCER 048</p>
+                <h1>PENALTY SHOOTOUT</h1>
+                <p class="subtitle">コースとパワーの目押しシュート ＆ 相手のコースを読み切る守護神セーブ！</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- PK戦スコアボード -->
+        <section class="pk-scoreboard" aria-label="スコアボード">
+            <div class="team-panel player-panel">
+                <div class="team-meta">
+                    <span class="team-badge player-badge">YOU</span>
+                    <strong class="team-name">BLUE LIONS</strong>
+                </div>
+                <div class="team-score" id="player-score">0</div>
+                <div class="pk-dots" id="player-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <div class="match-info">
+                <span class="round-badge" id="round-label">ROUND 1</span>
+                <span class="turn-badge" id="turn-label">⚽ YOUR KICK</span>
+            </div>
+
+            <div class="team-panel cpu-panel">
+                <div class="team-meta">
+                    <span class="team-badge cpu-badge">CPU</span>
+                    <strong class="team-name">RED DRAGONS</strong>
+                </div>
+                <div class="team-score" id="cpu-score">0</div>
+                <div class="pk-dots" id="cpu-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            <button id="reset-button" class="icon-button reset-btn" type="button" aria-label="リセット" title="最初からやり直す">↻</button>
+        </section>
+
+        <!-- メッセージ・実況エリア -->
+        <p id="commentary" class="commentary" role="status">READY? 画面クリックまたはスペースでシュート開始！</p>
+
+        <!-- ゲーム画面キャンバス -->
+        <section class="stadium-wrap" aria-label="スタジアムフィールド">
+            <canvas id="game-canvas" width="800" height="540"></canvas>
+            
+            <!-- 結果オーバーレイ（ゴール・セーブ・勝敗演出） -->
+            <div id="flash-overlay" class="flash-overlay hidden">
+                <h2 id="flash-title">GOAL!!</h2>
+                <p id="flash-sub">見事な隅へのシュート！</p>
+            </div>
+        </section>
+
+        <!-- 操作パネル -->
+        <section class="controls-panel" id="controls-panel">
+            <!-- キッカー用ゲージ -->
+            <div class="kicker-hud" id="kicker-hud">
+                <div class="gauge-group">
+                    <div class="gauge-label">
+                        <span>🎯 左右コース (AIM)</span>
+                        <strong id="aim-state">WAITING</strong>
+                    </div>
+                    <div class="gauge-bar-track">
+                        <div class="gauge-safe-zone"></div>
+                        <div class="gauge-cursor" id="aim-cursor"></div>
+                    </div>
+                </div>
+
+                <div class="gauge-group">
+                    <div class="gauge-label">
+                        <span>⚡ 高さ・威力 (POWER)</span>
+                        <strong id="power-state">WAITING</strong>
+                    </div>
+                    <div class="gauge-bar-track power-track">
+                        <div class="gauge-safe-zone power-safe"></div>
+                        <div class="gauge-cursor" id="power-cursor"></div>
+                    </div>
+                </div>
+
+                <button id="kick-action-btn" class="action-btn kick-btn" type="button">
+                    <span class="btn-icon">⚽</span>
+                    <span id="kick-btn-text">コースを決める (SPACE)</span>
+                </button>
+            </div>
+
+            <!-- キーパー用ダイブボタン -->
+            <div class="keeper-hud hidden" id="keeper-hud">
+                <p class="keeper-instruction">相手が蹴る！飛びつくエリアを選べ！ [矢印キー / クリック]</p>
+                <div class="keeper-grid">
+                    <button class="dive-btn" data-dive="top-left" type="button">↖ 左上</button>
+                    <button class="dive-btn" data-dive="center-high" type="button">⬆ 中央高め</button>
+                    <button class="dive-btn" data-dive="top-right" type="button">↗ 右上</button>
+                    <button class="dive-btn" data-dive="bottom-left" type="button">↙ 左下</button>
+                    <button class="dive-btn" data-dive="center" type="button">⏺ 中央キープ</button>
+                    <button class="dive-btn" data-dive="bottom-right" type="button">↘ 右下</button>
+                </div>
+            </div>
+        </section>
+
+        <p class="rule-hint">💡 <b>操作方法</b>: キッカー時はタイミングよくボタンまたは [スペースキー] を押してコースと高さを決定。キーパー時は相手の動きを見て矢印キー（←/→/↑/↓/スペース）またはボタンでセーブ！</p>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

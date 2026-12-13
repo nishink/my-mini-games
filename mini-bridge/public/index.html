@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Bridge - 橋梁建築物理パズル</title>
+    <meta name="description" content="予算内でトラス橋を設計し、車両を安全にゴールへ導け！リアルタイム物理シミュレーションパズル。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI BRIDGE 054</p>
+                <h1>TRUSS ARCHITECT</h1>
+                <p class="subtitle">予算内で堅牢なトラス橋を設計し、車両を安全に対岸へ導け！</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータス・予算バー -->
+        <section class="scorebar" aria-label="ステータス・予算情報">
+            <div class="stat-card stage-card">
+                <span>STAGE</span>
+                <select id="stage-select" class="stage-dropdown" aria-label="ステージ選択">
+                    <option value="0">1. はじめての小川</option>
+                    <option value="1">2. 谷底の渓谷</option>
+                    <option value="2">3. 巨大重量トラック</option>
+                    <option value="3">4. 崖っぷちの段差</option>
+                    <option value="4">5. 大峡谷の吊り橋</option>
+                    <option value="5">6. フリービルド</option>
+                </select>
+            </div>
+            <div class="stat-card">
+                <span>BUDGET</span>
+                <strong id="budget-label">$1,500</strong>
+            </div>
+            <div class="stat-card">
+                <span>COST</span>
+                <strong id="cost-label">$0</strong>
+            </div>
+            <div class="stat-card" id="remain-card">
+                <span>REMAIN</span>
+                <strong id="remain-label">$1,500</strong>
+            </div>
+            <div class="stat-card stress-card">
+                <span>MAX STRESS</span>
+                <strong id="stress-label">0%</strong>
+            </div>
+            <button id="reset-button" class="icon-button reset-btn" type="button" aria-label="リセット" title="このステージをやり直す">↻</button>
+        </section>
+
+        <!-- メッセージ案内バー -->
+        <p id="message" class="message" role="status">部材を選んでドラッグして橋を架けよう。[SPACE]キーで車両のテスト走行ができます。</p>
+
+        <!-- ゲームキャンバスビューポート -->
+        <section class="viewport-wrap" aria-label="橋梁シミュレーションモニター">
+            <canvas id="bridge-canvas" width="840" height="520"></canvas>
+
+            <!-- キャンバス上部のクイックオーバーレイHUD -->
+            <div class="canvas-overlay-hud" id="hud-overlay">
+                <div class="hud-status" id="mode-badge">🛠️ 設計モード</div>
+                <div class="hud-vehicle-status" id="vehicle-status">車両: 待機中</div>
+            </div>
+
+            <!-- リザルトモーダル -->
+            <div id="result-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+                <div class="result-card">
+                    <div class="result-icon" id="res-icon">🎉</div>
+                    <h2 id="res-title">STAGE CLEAR!</h2>
+                    <p id="res-desc">車両が無事に対岸のゴールへ到達しました！</p>
+                    
+                    <div class="rating-stars" id="res-stars">
+                        ⭐⭐⭐
+                    </div>
+
+                    <div class="result-stats">
+                        <div class="r-stat">
+                            <span>建設コスト</span>
+                            <strong id="res-cost">$0</strong>
+                        </div>
+                        <div class="r-stat">
+                            <span>残り予算</span>
+                            <strong id="res-remain">$0</strong>
+                        </div>
+                        <div class="r-stat">
+                            <span>最大部材負荷</span>
+                            <strong id="res-stress">0%</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-buttons">
+                        <button id="modal-retry-btn" class="secondary-btn">もう一度</button>
+                        <button id="modal-next-btn" class="primary-btn">次のステージへ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ツールバー & コントローラー -->
+        <section class="control-panel" aria-label="建築ツールバー">
+            <!-- 材料セレクター -->
+            <div class="tool-group materials-group">
+                <span class="group-title">材料選択</span>
+                <div class="btn-row">
+                    <button class="tool-btn mat-btn active" data-mat="road" title="道路 [1]: 車両が走る必須部材 ($16/m)">
+                        <span class="t-icon">🛣️</span>
+                        <div class="t-info">
+                            <strong>道路</strong>
+                            <small>$16/m</small>
+                        </div>
+                    </button>
+                    <button class="tool-btn mat-btn" data-mat="wood" title="木材 [2]: 安価で軽量なトラス補強材 ($8/m)">
+                        <span class="t-icon">🪵</span>
+                        <div class="t-info">
+                            <strong>木材</strong>
+                            <small>$8/m</small>
+                        </div>
+                    </button>
+                    <button class="tool-btn mat-btn" data-mat="steel" title="鉄骨 [3]: 重いが非常に頑丈な高耐荷重材 ($28/m)">
+                        <span class="t-icon">🏗️</span>
+                        <div class="t-info">
+                            <strong>鉄骨</strong>
+                            <small>$28/m</small>
+                        </div>
+                    </button>
+                    <button class="tool-btn mat-btn" data-mat="cable" title="ワイヤー [4]: 引張力に強い超軽量ケーブル ($12/m)">
+                        <span class="t-icon">➰</span>
+                        <div class="t-info">
+                            <strong>ワイヤー</strong>
+                            <small>$12/m</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 編集ツール -->
+            <div class="tool-group edit-group">
+                <span class="group-title">編集ツール</span>
+                <div class="btn-row">
+                    <button id="eraser-btn" class="tool-btn action-btn" title="消しゴム: 部材やノードをクリックで削除">
+                        <span class="t-icon">🧹</span>
+                        <div class="t-info"><strong>消しゴム</strong></div>
+                    </button>
+                    <button id="undo-btn" class="tool-btn action-btn" title="元に戻す [Ctrl+Z]">
+                        <span class="t-icon">↩️</span>
+                        <div class="t-info"><strong>戻す</strong></div>
+                    </button>
+                    <button id="clear-btn" class="tool-btn action-btn danger" title="全消去 [C]">
+                        <span class="t-icon">🗑️</span>
+                        <div class="t-info"><strong>全消去</strong></div>
+                    </button>
+                    <button id="grid-btn" class="tool-btn action-btn active" title="グリッドスナップ [G]">
+                        <span class="t-icon">🧲</span>
+                        <div class="t-info"><strong>グリッド</strong></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- シミュレーション実行ボタン -->
+            <div class="tool-group sim-group">
+                <span class="group-title">シミュレーション</span>
+                <div class="btn-row">
+                    <button id="sim-btn" class="sim-play-btn" type="button">
+                        <span class="btn-icon">▶️</span>
+                        <div class="btn-texts">
+                            <strong class="btn-title">テスト走行開始</strong>
+                            <span class="btn-sub">[SPACE]</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

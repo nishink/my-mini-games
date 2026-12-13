@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Vending - 街角の自販機マスター</title>
+    <meta name="description" content="天候と気温に合わせてドリンクを仕入れ、売り切れを防げ！自動販売機在庫管理シミュレーション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI VENDING 056</p>
+                <h1>VENDING OPERATOR</h1>
+                <p class="subtitle">天候と客層を読んでドリンクを補充！売り切れゼロの繁盛自販機を目指そう。</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="自販機運営ステータス">
+            <div class="stat-card">
+                <span>FUNDS</span>
+                <strong id="funds-label">¥15,000</strong>
+            </div>
+            <div class="stat-card">
+                <span>TODAY SALES</span>
+                <strong id="sales-label">¥0</strong>
+            </div>
+            <div class="stat-card weather-card">
+                <span>WEATHER / TEMP</span>
+                <strong id="weather-label">☀️ 32℃</strong>
+            </div>
+            <div class="stat-card">
+                <span>TIME</span>
+                <strong id="time-label">08:00</strong>
+            </div>
+            <div class="stat-card">
+                <span>HAPPINESS</span>
+                <strong id="happiness-label">😊 98%</strong>
+            </div>
+            <button id="reset-button" class="icon-button reset-btn" type="button" aria-label="リセット" title="最初からやり直す">↻</button>
+        </section>
+
+        <!-- エリア選択 & お知らせバー -->
+        <div class="area-bar">
+            <div class="area-tabs">
+                <button class="area-btn active" data-area="0">🏫 学校前通り</button>
+                <button class="area-btn" data-area="1">🏢 ビジネス街</button>
+                <button class="area-btn" data-area="2">🏟️ スポーツ公園</button>
+                <button class="area-btn" data-area="3">🌃 ネオン繁華街</button>
+            </div>
+            <button id="restock-all-btn" class="quick-restock-btn" title="全スロットを一括補充 [R]">
+                🚚 一括補充 (Restock)
+            </button>
+        </div>
+
+        <p id="message" class="message" role="status">天候は猛暑（32℃）！COLDの冷たい炭酸飲料やスポーツドリンクを並べると爆売れします。</p>
+
+        <!-- 自販機 & ストリートモニタービューポート -->
+        <section class="viewport-wrap" aria-label="自販機メインビュー">
+            <canvas id="vending-canvas" width="840" height="520"></canvas>
+
+            <!-- スロット設定モーダル -->
+            <div id="slot-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+                <div class="modal-card">
+                    <h2 id="modal-slot-title">スロット設定</h2>
+                    <p>このスロットにセットするドリンクと温度を選択してください。</p>
+
+                    <div class="temp-selector">
+                        <button id="set-cold-btn" class="temp-btn cold active">❄️ COLD (つめた〜い)</button>
+                        <button id="set-hot-btn" class="temp-btn hot">♨️ HOT (あたたか〜い)</button>
+                    </div>
+
+                    <div class="drink-select-list" id="drink-select-list">
+                        <!-- JavaScriptで動的生成 -->
+                    </div>
+
+                    <div class="modal-buttons">
+                        <button id="slot-modal-cancel" class="secondary-btn">閉じる</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 下部マネジメントパネル -->
+        <section class="control-panel" aria-label="管理コントロール">
+            <div class="panel-tabs">
+                <button class="tab-btn active" data-tab="warehouse">📦 倉庫・仕入れ発注</button>
+                <button class="tab-btn" data-tab="upgrades">🛠️ 自販機アップグレード</button>
+                <button class="tab-btn" data-tab="report">📊 営業日報・分析</button>
+            </div>
+
+            <!-- 倉庫・仕入れタブ -->
+            <div class="tab-content" id="tab-warehouse">
+                <div class="warehouse-grid" id="warehouse-container">
+                    <!-- JavaScriptで動的生成 -->
+                </div>
+            </div>
+
+            <!-- アップグレードタブ -->
+            <div class="tab-content hidden" id="tab-upgrades">
+                <div class="upgrade-grid" id="upgrade-container">
+                    <!-- JavaScriptで動的生成 -->
+                </div>
+            </div>
+
+            <!-- 日報タブ -->
+            <div class="tab-content hidden" id="tab-report">
+                <div class="report-box" id="report-container">
+                    <!-- JavaScriptで動的生成 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

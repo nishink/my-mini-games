@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mini Runner - サイバー・ネオン・ダッシュ (Neon Cyber Dash)</title>
+    <meta name="description" content="ネオン輝くサイバーパンク都市を疾走するハイスピード・パルクール・エンドレスランナー！ジャンプ、スライディング、空中ダッシュを駆使して超音速の彼方を目指せ。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI RUNNER 062</p>
+                <h1>NEON CYBER DASH</h1>
+                <p class="subtitle">ネオン煌めくサイバー都市を跳べ！限界突破のエンドレス・パルクールアクション</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <button id="pause-btn" class="icon-button" type="button" aria-label="ポーズ" title="一時停止">⏸️</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="プレイヤーステータス">
+            <div class="stat-card">
+                <span>DISTANCE</span>
+                <strong id="dist-label">0<small>m</small></strong>
+            </div>
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>ORBS</span>
+                <strong id="orbs-label">0</strong>
+            </div>
+            <div class="stat-card stat-wide">
+                <div class="stat-row">
+                    <span>OVERDRIVE</span>
+                    <span id="overdrive-status" class="badge">NORMAL</span>
+                </div>
+                <div class="bar-container">
+                    <div id="overdrive-bar" class="bar overdrive-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span>DASH</span>
+                <div class="bar-container mini-bar">
+                    <div id="dash-bar" class="bar dash-fill" style="width: 100%;"></div>
+                </div>
+                <strong id="dash-status" class="dash-ready">READY</strong>
+            </div>
+        </section>
+
+        <!-- ゲーム画面キャンバス -->
+        <div class="canvas-wrapper">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="960" height="540"></canvas>
+                
+                <!-- スタートオーバーレイ -->
+                <div id="start-overlay" class="overlay active">
+                    <div class="modal">
+                        <div class="modal-badge">SPEED ACTION</div>
+                        <h2>NEON CYBER DASH</h2>
+                        <p class="desc">サイバーシティの屋上をハイスピード疾走！障害物を避け、オーブを集めてオーバードライブを発動せよ！</p>
+                        
+                        <div class="controls-guide">
+                            <div class="guide-item">
+                                <span class="key-badge">W / ↑ / SPACE</span>
+                                <span class="guide-action">ジャンプ (2段ジャンプ可) / 敵を踏みつけ</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">S / ↓</span>
+                                <span class="guide-action">スライディング (低空バリアをくぐる)</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">D / SHIFT</span>
+                                <span class="guide-action">空中ダッシュ (障害物破壊・滞空)</span>
+                            </div>
+                        </div>
+
+                        <div class="high-score-display">
+                            <span>BEST DISTANCE: <strong id="start-best-dist">0m</strong></span>
+                            <span>HIGH SCORE: <strong id="start-high-score">0</strong></span>
+                        </div>
+
+                        <button id="start-btn" class="primary-btn">RUN START</button>
+                    </div>
+                </div>
+
+                <!-- ポーズオーバーレイ -->
+                <div id="pause-overlay" class="overlay">
+                    <div class="modal">
+                        <h2>PAUSED</h2>
+                        <p>一時停止中</p>
+                        <div class="modal-buttons">
+                            <button id="resume-btn" class="primary-btn">再開</button>
+                            <button id="restart-from-pause-btn" class="secondary-btn">リトライ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ゲームオーバーオーバーレイ -->
+                <div id="gameover-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge alert">MISSION FAILED</div>
+                        <h2>SYSTEM CRASH</h2>
+                        <p class="desc">障害物に衝突または落下しました。</p>
+
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>走破距離</span>
+                                <strong id="res-dist">0 m</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>最終スコア</span>
+                                <strong id="res-score">0</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>回収オーブ</span>
+                                <strong id="res-orbs">0</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>最大コンボ</span>
+                                <strong id="res-combo">0</strong>
+                            </div>
+                        </div>
+
+                        <div id="new-record-badge" class="new-record" style="display:none;">🏆 NEW RECORD!</div>
+
+                        <div class="modal-buttons">
+                            <button id="retry-btn" class="primary-btn">TRY AGAIN</button>
+                            <a class="secondary-btn" href="../../index.html">一覧へ戻る</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- タッチ / モバイル用オンスクリーンコントローラー -->
+                <div class="touch-controls">
+                    <button id="btn-slide" class="touch-btn touch-slide" type="button">
+                        <span class="touch-icon">⬇️</span>
+                        <span>SLIDE</span>
+                    </button>
+                    <div class="touch-right-group">
+                        <button id="btn-dash" class="touch-btn touch-dash" type="button">
+                            <span class="touch-icon">⚡</span>
+                            <span>DASH</span>
+                        </button>
+                        <button id="btn-jump" class="touch-btn touch-jump" type="button">
+                            <span class="touch-icon">⬆️</span>
+                            <span>JUMP</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- フッター情報 -->
+        <footer class="game-footer">
+            <p>⌨️ 操作: [W/↑/Space] ジャンプ | [S/↓] スライド | [D/Shift] ダッシュ | [P/ESC] ポーズ</p>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

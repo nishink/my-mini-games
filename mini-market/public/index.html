@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Market - マーケットトレーダー (Market Trader)</title>
+    <meta name="description" content="刻一刻と変動する相場を読み、底値で買って高値で売れ！リアルタイム商品・株式トレーディングシミュレーション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI MARKET 059</p>
+                <h1>MARKET TRADER</h1>
+                <p class="subtitle">チャートの波とニュース速報を読み解き、巨万の富を築け！リアルタイム相場シミュレーター。</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="資産ステータス">
+            <div class="stat-card">
+                <span>TOTAL ASSETS</span>
+                <strong id="total-assets-label">¥100,000</strong>
+            </div>
+            <div class="stat-card">
+                <span>CASH</span>
+                <strong id="cash-label">¥100,000</strong>
+            </div>
+            <div class="stat-card">
+                <span>PORTFOLIO VALUE</span>
+                <strong id="portfolio-label">¥0</strong>
+            </div>
+            <div class="stat-card profit-card">
+                <span>TOTAL P&L</span>
+                <strong id="profit-label">±¥0 (+0.0%)</strong>
+            </div>
+            <button id="reset-button" class="icon-button reset-btn" type="button" aria-label="リセット" title="最初からやり直す">↻</button>
+        </section>
+
+        <!-- ニュース速報テッカーバー -->
+        <div class="news-ticker-bar" role="status">
+            <span class="news-badge">BREAKING NEWS</span>
+            <div class="news-content" id="news-text">市場が開場しました。各商品の値動きを注視してください。</div>
+        </div>
+
+        <!-- 銘柄セレクタータブ -->
+        <div class="asset-selector" id="asset-selector">
+            <button class="asset-tab active" data-asset="grain">
+                <div class="tab-row-top">
+                    <span class="a-title"><span class="a-icon">🌾</span> 小麦</span>
+                    <span class="a-change up" id="tab-change-grain">+1.2%</span>
+                </div>
+                <div class="tab-row-bottom">
+                    <strong class="a-price" id="tab-price-grain">¥2,400</strong>
+                </div>
+            </button>
+            <button class="asset-tab" data-asset="oil">
+                <div class="tab-row-top">
+                    <span class="a-title"><span class="a-icon">🛢️</span> 原油</span>
+                    <span class="a-change down" id="tab-change-oil">-0.8%</span>
+                </div>
+                <div class="tab-row-bottom">
+                    <strong class="a-price" id="tab-price-oil">¥8,500</strong>
+                </div>
+            </button>
+            <button class="asset-tab" data-asset="gold">
+                <div class="tab-row-top">
+                    <span class="a-title"><span class="a-icon">🪙</span> 金地金</span>
+                    <span class="a-change up" id="tab-change-gold">+0.5%</span>
+                </div>
+                <div class="tab-row-bottom">
+                    <strong class="a-price" id="tab-price-gold">¥14,200</strong>
+                </div>
+            </button>
+            <button class="asset-tab" data-asset="chip">
+                <div class="tab-row-top">
+                    <span class="a-title"><span class="a-icon">💻</span> 半導体</span>
+                    <span class="a-change up" id="tab-change-chip">+3.4%</span>
+                </div>
+                <div class="tab-row-bottom">
+                    <strong class="a-price" id="tab-price-chip">¥32,000</strong>
+                </div>
+            </button>
+            <button class="asset-tab" data-asset="crypto">
+                <div class="tab-row-top">
+                    <span class="a-title"><span class="a-icon">💎</span> クリプト</span>
+                    <span class="a-change down" id="tab-change-crypto">-5.2%</span>
+                </div>
+                <div class="tab-row-bottom">
+                    <strong class="a-price" id="tab-price-crypto">¥65,000</strong>
+                </div>
+            </button>
+        </div>
+
+        <!-- リアルタイムチャート・キャンバス -->
+        <section class="viewport-wrap" aria-label="リアルタイムチャート">
+            <div class="chart-header">
+                <div class="chart-title-group">
+                    <span class="chart-icon" id="chart-icon">🌾</span>
+                    <h2 class="chart-title" id="chart-name">小麦 (Grain)</h2>
+                    <span class="chart-badge" id="chart-risk-badge">ローリスク / 安定</span>
+                </div>
+                <div class="chart-meta">
+                    <span class="chart-cur-price" id="chart-price-display">¥2,400</span>
+                    <span class="chart-change" id="chart-change-display">+1.2%</span>
+                </div>
+            </div>
+            <canvas id="market-canvas" width="860" height="380"></canvas>
+        </section>
+
+        <!-- 下部トレーディング＆ポジションコントロール -->
+        <section class="control-panel" aria-label="注文・資産管理">
+            <div class="trading-layout">
+                <!-- 注文パネル -->
+                <div class="order-box">
+                    <h3>⚡ 成行注文 (Place Order)</h3>
+                    <div class="holding-summary">
+                        <div><span>保有数量:</span> <strong id="order-holding-qty">0 口</strong></div>
+                        <div><span>平均取得単価:</span> <strong id="order-avg-cost">¥0</strong></div>
+                        <div><span>含み損益 (P&L):</span> <strong id="order-unrealized-pnl">±¥0 (0.0%)</strong></div>
+                    </div>
+
+                    <div class="order-inputs">
+                        <label for="trade-qty">注文数量 (Quantity):</label>
+                        <div class="qty-btn-group">
+                            <button class="qty-preset-btn active" data-qty="1">1 口</button>
+                            <button class="qty-preset-btn" data-qty="5">5 口</button>
+                            <button class="qty-preset-btn" data-qty="10">10 口</button>
+                            <button class="qty-preset-btn" data-qty="max">全力 MAX</button>
+                        </div>
+                    </div>
+
+                    <div class="order-actions">
+                        <button id="buy-btn" class="trade-action-btn buy-btn">
+                            <span class="btn-main">買い (BUY)</span>
+                            <span class="btn-sub" id="buy-total-cost">概算: ¥2,400</span>
+                        </button>
+                        <button id="sell-btn" class="trade-action-btn sell-btn">
+                            <span class="btn-main">売り (SELL)</span>
+                            <span class="btn-sub" id="sell-total-return">概算: ¥0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ポートフォリオ一覧 & アップグレード -->
+                <div class="portfolio-box">
+                    <div class="panel-tabs">
+                        <button class="tab-btn active" data-tab="portfolio">📋 保有ポジション</button>
+                        <button class="tab-btn" data-tab="upgrades">🛠️ 取引端末アップグレード</button>
+                    </div>
+
+                    <!-- 保有ポジション一覧 -->
+                    <div id="tab-portfolio" class="tab-content">
+                        <div class="position-table" id="position-table">
+                            <!-- JavaScriptで動的生成 -->
+                        </div>
+                    </div>
+
+                    <!-- アップグレード一覧 -->
+                    <div id="tab-upgrades" class="tab-content hidden">
+                        <div class="upgrades-grid" id="upgrades-grid">
+                            <!-- JavaScriptで動的生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 勝利・億り人モーダル -->
+        <div id="win-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+            <div class="win-card">
+                <div class="win-icon">🏆</div>
+                <h2>MARKET LEGEND!</h2>
+                <p>総資産 1,000万円 を達成し、ウォール街をも震撼させる伝説のトップトレーダーとなりました！</p>
+                <div class="win-stats">
+                    <div><span>最終総資産:</span> <strong id="final-assets">¥10,000,000</strong></div>
+                    <div><span>純利益:</span> <strong id="final-net-profit">+¥9,900,000</strong></div>
+                    <div><span>総取引回数:</span> <strong id="final-trades">84 回</strong></div>
+                </div>
+                <button id="win-continue-btn" class="primary-btn">トレードを継続する (Endless)</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -390,6 +390,192 @@ const games = [
         description: "ライン、パワー、左右のスピンを決めて10本のピンを倒す5フレームのボウリング。",
         icon: "🎳",
         path: "mini-bowling/public/index.html"
+    },
+    {
+        id: "mini-soccer",
+        title: "Soccer",
+        phase: "phase6",
+        description: "コースとパワーの目押しシュート＆相手のコースを読み切る守護神セーブ！PK戦特化ゲーム。",
+        icon: "⚽",
+        path: "mini-soccer/public/index.html"
+    },
+    {
+        id: "mini-curling",
+        title: "Curling",
+        phase: "phase6",
+        description: "投球パワーとカールを読み、スイープで摩擦を操ってハウスの中心を奪い合う氷上の知略戦。",
+        icon: "🥌",
+        path: "mini-curling/public/index.html"
+    },
+    {
+        id: "mini-skate",
+        title: "Skate",
+        phase: "phase6",
+        description: "障害物を跳び越え、空中でトリックを決めて着地せよ！コンボを繋ぐストリートスケート。",
+        icon: "🛹",
+        path: "mini-skate/public/index.html"
+    },
+    // 第7期: シミュレーション＆経営
+    {
+        id: "mini-alchemy",
+        title: "Alchemy",
+        phase: "phase7",
+        description: "4大元素から未知の物質を調合！新レシピを発見し、依頼に応えて工房を発展させる錬金術シミュレーション。",
+        icon: "⚗️",
+        path: "mini-alchemy/public/index.html"
+    },
+    {
+        id: "mini-farm",
+        title: "Farm",
+        phase: "phase7",
+        description: "作物を育てて水やりし、実った野菜を収穫・出荷！設備を強化して農地を広げる農園経営シミュレーション。",
+        icon: "🌾",
+        path: "mini-farm/public/index.html"
+    },
+    {
+        id: "mini-traffic",
+        title: "Traffic",
+        phase: "phase7",
+        description: "信号を切り替えて東西・南北の交通流を管制！衝突事故と大渋滞を防ぐ交通整理シミュレーション。",
+        icon: "🚦",
+        path: "mini-traffic/public/index.html"
+    },
+    {
+        id: "mini-bridge",
+        title: "Bridge",
+        phase: "phase7",
+        description: "予算内で頑丈なトラス橋を設計！車両の通過荷重と応力を見極めて崩落を防ぐ橋梁建築物理パズル。",
+        icon: "🌉",
+        path: "mini-bridge/public/index.html"
+    },
+    {
+        id: "mini-zoo",
+        title: "Zoo",
+        phase: "phase7",
+        description: "動物たちや売店を配置して来園者の満足度アップ！世界一のサファリパークを目指す動物園経営シミュレーション。",
+        icon: "🦁",
+        path: "mini-zoo/public/index.html"
+    },
+    {
+        id: "mini-vending",
+        title: "Vending",
+        phase: "phase7",
+        description: "天候や時間帯による客層を読んでドリンクを仕入れ・補充！売り切れゼロを目指す自販機在庫管理シミュレーション。",
+        icon: "🥫",
+        path: "mini-vending/public/index.html"
+    },
+    {
+        id: "mini-factory",
+        title: "Factory",
+        phase: "phase7",
+        description: "ベルトコンベアを配置して工場ラインを構築し、流れてくる製品を正しい出荷口へ届ける工場パズル＆シミュレーション。",
+        icon: "🏭",
+        path: "mini-factory/public/index.html"
+    },
+    {
+        id: "mini-ship",
+        title: "Ship",
+        phase: "phase7",
+        description: "貿易船を指揮し、各地の特産品を売買して財を成す！風と海流を読み大海商を目指す海洋交易シミュレーション。",
+        icon: "⛵",
+        path: "mini-ship/public/index.html"
+    },
+    {
+        id: "mini-market",
+        title: "Market",
+        phase: "phase7",
+        description: "リアルタイムチャートとニュース速報を読み解き、コモディティや株を売買して1000万円を目指す相場シミュレーション。",
+        icon: "📈",
+        path: "mini-market/public/index.html"
+    },
+    {
+        id: "mini-bakery",
+        title: "Bakery",
+        phase: "phase7",
+        description: "オーブンで香ばしいパンを焼き上げ、来店客の注文通りに素早く提供！五つ星を目指すベーカリー経営シミュレーション。",
+        icon: "🥐",
+        path: "mini-bakery/public/index.html"
+    },
+    // 第8期
+    {
+        id: "mini-defender",
+        title: "Defender",
+        phase: "phase8",
+        description: "全方位360度から迫るインベーダーを固定砲台「セントラル・コア」で迎え撃て！ローグライト強化でタレットを限界突破させる全方位アーケードシューティング。",
+        icon: "🛡️",
+        path: "mini-defender/public/index.html"
+    },
+    {
+        id: "mini-runner",
+        title: "Runner",
+        phase: "phase8",
+        description: "ネオン煌めくサイバーパンク都市を跳べ！ジャンプ・スライディング・空中ダッシュを駆使して超音速の彼方を目指すハイスピード・パルクールアクション。",
+        icon: "🏃",
+        path: "mini-runner/public/index.html"
+    },
+    {
+        id: "mini-climb",
+        title: "Climb",
+        phase: "phase8",
+        description: "崩落する峻険な絶壁を登り続けろ！落石や崩れる足場を回避し、ウォールキックを駆使して前人未踏の頂を目指す縦スクロール・クライミングアクション。",
+        icon: "🧗",
+        path: "mini-climb/public/index.html"
+    },
+    {
+        id: "mini-grappling",
+        title: "Grappling",
+        phase: "phase8",
+        description: "光のワイヤーを放ち、振り子の遠心力で摩天楼を飛翔せよ！ブーストリングや多彩なアンカーを駆使して限界滑空を目指す物理スイングアクション。",
+        icon: "🪝",
+        path: "mini-grappling/public/index.html"
+    },
+    {
+        id: "mini-bomber",
+        title: "Bomber",
+        phase: "phase8",
+        description: "爆弾を仕掛けてソフトブロックを破壊し、道を切り開け！アイテム回収と連鎖爆破で敵ドローンを殲滅するクラシック・グリッドボムアクション。",
+        icon: "💣",
+        path: "mini-bomber/public/index.html"
+    },
+    {
+        id: "mini-portal",
+        title: "Portal",
+        phase: "phase8",
+        description: "青とオレンジのワープ空間を壁や床に撃ち込み、運動量保存のフリング跳躍やキューブ・レーザーギミックを解き明かすパズルアクション。",
+        icon: "🌀",
+        path: "mini-portal/public/index.html"
+    },
+    {
+        id: "mini-bullet",
+        title: "Bullet",
+        phase: "phase8",
+        description: "極小コアで弾幕を紙一重でかすめろ！GRAZEでスコア倍率とHYPERゲージを溜め、ハイパーパルスで全弾を撃ち返す弾幕回避アクション。",
+        icon: "✨",
+        path: "mini-bullet/public/index.html"
+    },
+    {
+        id: "mini-dig",
+        title: "Dig",
+        phase: "phase8",
+        description: "ドリルで地下深くへと掘り進み、希少鉱石やジェムを採掘！酸素管理とマシンアップグレードを駆使して惑星深部へ挑む地下採掘アクション。",
+        icon: "⛏️",
+        path: "mini-dig/public/index.html"
+    },
+    {
+        id: "mini-sub",
+        title: "Sub",
+        phase: "phase8",
+        description: "暗闇の深海海溝へ潜水艦でダイブ！ソナーで機雷や遺物を探知し、魚雷で深海生物を撃退しながら最深記録へ挑む潜水艦探索アクション。",
+        icon: "🤿",
+        path: "mini-sub/public/index.html"
+    },
+    {
+        id: "mini-jump-rope",
+        title: "Jump Rope",
+        phase: "phase8",
+        description: "ビートに同期して回転する光のロープをジャンプ！加速するBPMや逆回転・ダブルダッチを攻略してフィーバーを繋ぐリズム縄跳びアクション。",
+        icon: "⚡",
+        path: "mini-jump-rope/public/index.html"
     }
 ];
 

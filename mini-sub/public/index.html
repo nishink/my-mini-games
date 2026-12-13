@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mini Sub - アビサル・ネオン・サブ (Abyssal Neon Sub)</title>
+    <meta name="description" content="ソナーで深海の闇を探り、魚雷で機雷や深海生物を撃破して遺物を集める潜水艦アクション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI SUB 069</p>
+                <h1>ABYSSAL NEON SUB</h1>
+                <p class="subtitle">ソナーで暗闇の海溝を探査し、魚雷で脅威を排除する深海潜水艦アクション</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え">🔊</button>
+                <button id="pause-btn" class="icon-button" type="button" aria-label="ポーズ">⏸️</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <section class="scorebar" aria-label="潜水ステータス">
+            <div class="stat-card">
+                <span>DEPTH</span>
+                <strong id="depth-label">0m</strong>
+            </div>
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>OXYGEN</span>
+                <strong id="o2-label">100%</strong>
+            </div>
+            <div class="stat-card">
+                <span>HULL</span>
+                <strong id="hp-label">❤️❤️❤️</strong>
+            </div>
+            <div class="stat-card">
+                <span>RELICS</span>
+                <strong id="relics-label">0</strong>
+            </div>
+        </section>
+
+        <div class="canvas-wrapper">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="900" height="560"></canvas>
+
+                <!-- スタートオーバーレイ -->
+                <div id="start-overlay" class="overlay active">
+                    <div class="modal">
+                        <div class="modal-badge">DEEP SEA EXPLORATION</div>
+                        <h2>ABYSSAL NEON SUB</h2>
+                        <p class="desc">未知の深海海溝へダイブ！暗闇ではソナー・ピングで機雷や遺物を探知し、魚雷で敵生物を撃退しながら最深記録を目指せ！</p>
+
+                        <div class="controls-guide">
+                            <div class="guide-item">
+                                <span class="key-badge">WASD / 矢印キー</span>
+                                <span class="guide-action">潜水艦の推進操縦</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">SPACE / 左クリック</span>
+                                <span class="guide-action">魚雷発射 (クリック方向へ発射可)</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">E / 右クリック</span>
+                                <span class="guide-action">ソナー・ピング (暗闇をスキャン)</span>
+                            </div>
+                        </div>
+
+                        <div class="high-score-display">
+                            <span>BEST DEPTH: <strong id="start-best-depth">0m</strong></span>
+                            <span>HIGH SCORE: <strong id="start-high-score">0</strong></span>
+                        </div>
+
+                        <button id="start-btn" class="primary-btn">DIVE INTO ABYSS</button>
+                    </div>
+                </div>
+
+                <!-- ポーズオーバーレイ -->
+                <div id="pause-overlay" class="overlay">
+                    <div class="modal">
+                        <h2>PAUSED</h2>
+                        <p>潜航一時停止中</p>
+                        <div class="modal-buttons">
+                            <button id="resume-btn" class="primary-btn">再開</button>
+                            <button id="restart-from-pause-btn" class="secondary-btn">リトライ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ゲームオーバーオーバーレイ -->
+                <div id="gameover-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge alert">HULL CRITICAL</div>
+                        <h2>SIGNAL LOST</h2>
+                        <p class="desc" id="gameover-cause">深海で船体が大破したか、酸素が尽きました。</p>
+
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>最大到達深度</span>
+                                <strong id="res-depth">0m</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>回収レリック</span>
+                                <strong id="res-relics">0</strong>
+                            </div>
+                            <div class="res-item" style="grid-column: span 2;">
+                                <span>最終スコア</span>
+                                <strong id="res-score">0</strong>
+                            </div>
+                        </div>
+
+                        <div id="new-record-badge" class="new-record" style="display:none;">🏆 NEW RECORD!</div>
+
+                        <div class="modal-buttons">
+                            <button id="retry-btn" class="primary-btn">RETRY DIVE</button>
+                            <a class="secondary-btn" href="../../index.html">一覧へ戻る</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- モバイル用コントロール -->
+                <div class="touch-controls">
+                    <div class="dpad">
+                        <button id="btn-up" class="dpad-btn" type="button">▲</button>
+                        <div class="dpad-row">
+                            <button id="btn-left" class="dpad-btn" type="button">◀</button>
+                            <button id="btn-down" class="dpad-btn" type="button">▼</button>
+                            <button id="btn-right" class="dpad-btn" type="button">▶</button>
+                        </div>
+                    </div>
+                    <div class="touch-actions">
+                        <button id="btn-sonar" class="touch-btn sonar" type="button">📡 SONAR</button>
+                        <button id="btn-fire" class="touch-btn fire" type="button">🚀 FIRE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            <p>⌨️ [WASD/矢印] 操縦 | [SPACE/左クリック] 魚雷 | [E/右クリック] ソナー探知 | [P/ESC] ポーズ</p>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

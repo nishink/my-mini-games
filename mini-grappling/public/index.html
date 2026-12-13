@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mini Grappling - ネオン・ワイヤー・スインガー (Neon Wire Swinger)</title>
+    <meta name="description" content="空中のアンカーにワイヤーを撃ち込み、振り子の勢いでサイバーシティを駆け抜けろ！物理演算ワイヤースイングアクション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI GRAPPLING 064</p>
+                <h1>NEON WIRE SWINGER</h1>
+                <p class="subtitle">光のワイヤーを放て！振り子の遠心力で摩天楼を飛翔する爽快スイングアクション</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <button id="pause-btn" class="icon-button" type="button" aria-label="ポーズ" title="一時停止">⏸️</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="フライトステータス">
+            <div class="stat-card">
+                <span>DISTANCE</span>
+                <strong id="dist-label">0<small>m</small></strong>
+            </div>
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>SPEED</span>
+                <strong id="speed-label">0<small>km/h</small></strong>
+            </div>
+            <div class="stat-card">
+                <span>COMBO</span>
+                <strong id="combo-label">0<small>x</small></strong>
+            </div>
+            <div class="stat-card">
+                <span>GEMS</span>
+                <strong id="gems-label">0</strong>
+            </div>
+        </section>
+
+        <!-- ゲーム画面キャンバス -->
+        <div class="canvas-wrapper">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="960" height="540"></canvas>
+                
+                <!-- スタートオーバーレイ -->
+                <div id="start-overlay" class="overlay active">
+                    <div class="modal">
+                        <div class="modal-badge">PHYSICS SWING ACTION</div>
+                        <h2>NEON WIRE SWINGER</h2>
+                        <p class="desc">空中のアンカーポイントにワイヤーを引っ掛け、振り子の遠心力で加速！谷底のレーザーを飛び越えて最長飛行記録を目指せ！</p>
+                        
+                        <div class="controls-guide">
+                            <div class="guide-item">
+                                <span class="key-badge">SPACE / クリック / タッチ長押し</span>
+                                <span class="guide-action">ワイヤー射出＆スイング保持 (離してジャンプ)</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">W / S (↑ / ↓)</span>
+                                <span class="guide-action">ロープ巻き取り (加速) / 伸ばし</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">A / D (← / →)</span>
+                                <span class="guide-action">スイング姿勢制御 (左右加速)</span>
+                            </div>
+                        </div>
+
+                        <div class="high-score-display">
+                            <span>BEST DISTANCE: <strong id="start-best-dist">0m</strong></span>
+                            <span>HIGH SCORE: <strong id="start-high-score">0</strong></span>
+                        </div>
+
+                        <button id="start-btn" class="primary-btn">SWING START</button>
+                    </div>
+                </div>
+
+                <!-- ポーズオーバーレイ -->
+                <div id="pause-overlay" class="overlay">
+                    <div class="modal">
+                        <h2>PAUSED</h2>
+                        <p>一時停止中</p>
+                        <div class="modal-buttons">
+                            <button id="resume-btn" class="primary-btn">再開</button>
+                            <button id="restart-from-pause-btn" class="secondary-btn">リトライ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ゲームオーバーオーバーレイ -->
+                <div id="gameover-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge alert">CRASH LANDING</div>
+                        <h2>LINE SNAPPED</h2>
+                        <p class="desc" id="gameover-cause">レーザーグリッドに接触したか、谷底に落下しました。</p>
+
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>到達距離</span>
+                                <strong id="res-dist">0 m</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>最終スコア</span>
+                                <strong id="res-score">0</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>最高速度</span>
+                                <strong id="res-max-speed">0 km/h</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>最大コンボ</span>
+                                <strong id="res-combo">0x</strong>
+                            </div>
+                        </div>
+
+                        <div id="new-record-badge" class="new-record" style="display:none;">🏆 NEW RECORD!</div>
+
+                        <div class="modal-buttons">
+                            <button id="retry-btn" class="primary-btn">TRY AGAIN</button>
+                            <a class="secondary-btn" href="../../index.html">一覧へ戻る</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- タッチ / モバイル用オンスクリーンコントローラー -->
+                <div class="touch-controls">
+                    <div class="touch-left-group">
+                        <button id="btn-pull" class="touch-btn touch-sub" type="button">
+                            <span class="touch-icon">▲</span>
+                            <span>PULL</span>
+                        </button>
+                        <button id="btn-extend" class="touch-btn touch-sub" type="button">
+                            <span class="touch-icon">▼</span>
+                            <span>EXTEND</span>
+                        </button>
+                    </div>
+                    <button id="btn-hook" class="touch-btn touch-main" type="button">
+                        <span class="touch-icon">🪝</span>
+                        <span>HOOK (HOLD)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- フッター情報 -->
+        <footer class="game-footer">
+            <p>⌨️ 操作: [SPACE / 左クリック] 長押しでフック・離してリリース | [W/S] ロープ伸縮 | [A/D] スイング加速 | [P/ESC] ポーズ</p>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

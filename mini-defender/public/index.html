@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Defender - 全方位固定砲台ディフェンス (Orbital Bastion)</title>
+    <meta name="description" content="全方位360度から襲来する侵略軍を撃退し、防衛コアを死守せよ！タレット強化＆ローグライト全方位アーケードシューティング。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI DEFENDER 061</p>
+                <h1>ORBITAL BASTION</h1>
+                <p class="subtitle">固定砲台のセントラル・コアを操り、全方位360度から迫る敵軍を殲滅せよ！</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="防衛タレットステータス">
+            <div class="stat-card">
+                <span>WAVE</span>
+                <strong id="wave-label">1</strong>
+            </div>
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>CORE HP</span>
+                <div class="bar-container">
+                    <div id="hp-bar" class="bar hp-fill" style="width: 100%;"></div>
+                </div>
+                <strong id="hp-label">100 / 100</strong>
+            </div>
+            <div class="stat-card">
+                <span>SHIELD</span>
+                <div class="bar-container">
+                    <div id="shield-bar" class="bar shield-fill" style="width: 100%;"></div>
+                </div>
+                <strong id="shield-label">50 / 50</strong>
+            </div>
+            <div class="stat-card">
+                <span>EMP BOMB</span>
+                <div class="bar-container">
+                    <div id="emp-bar" class="bar emp-fill" style="width: 100%;"></div>
+                </div>
+                <strong id="emp-label">READY</strong>
+            </div>
+            <button id="auto-btn" class="action-btn toggle-btn active" type="button" title="オート連射切り替え (Aキー)">AUTO: ON</button>
+            <button id="emp-btn" class="action-btn emp-btn ready" type="button" title="EMPショックウェーブ発動 (Spaceキー)">⚡ EMP</button>
+        </section>
+
+        <!-- EXP進行バー -->
+        <div class="exp-bar-wrap" aria-label="レベルアップ進行度">
+            <div class="exp-info">
+                <span id="level-label">LV.1 DEFENDER</span>
+                <span id="exp-text">0 / 100 XP</span>
+            </div>
+            <div class="exp-track">
+                <div id="exp-fill" class="exp-fill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- メインゲーム画面 -->
+        <section class="canvas-wrap" aria-label="防衛バトルエリア">
+            <canvas id="game-canvas" width="840" height="560"></canvas>
+
+            <!-- スタート / ポーズ / オーバーレイ -->
+            <div id="start-overlay" class="overlay active">
+                <div class="overlay-card">
+                    <div class="overlay-badge">CYBER DEFENSE SYSTEM</div>
+                    <h2>ORBITAL BASTION</h2>
+                    <p class="overlay-desc">全方位360度から襲来するインベーダーを砲撃し、中央の防衛コアを守り抜け！</p>
+                    <div class="controls-guide">
+                        <div class="guide-item">
+                            <span class="key-badge">🖱️ マウス / タッチ</span>
+                            <span class="guide-text">360度 砲身エイミング</span>
+                        </div>
+                        <div class="guide-item">
+                            <span class="key-badge">左クリック / 長押し</span>
+                            <span class="guide-text">プラズマ掃射 (AUTO ONで自動)</span>
+                        </div>
+                        <div class="guide-item">
+                            <span class="key-badge">[SPACE] / [⚡EMP]</span>
+                            <span class="guide-text">緊急回避 EMPショックウェーブ</span>
+                        </div>
+                        <div class="guide-item">
+                            <span class="key-badge">[A] キー</span>
+                            <span class="guide-text">オート射撃 ON / OFF 切替</span>
+                        </div>
+                    </div>
+                    <button id="start-btn" class="primary-btn" type="button">MISSION START</button>
+                </div>
+            </div>
+
+            <!-- レベルアップ・アップグレード選択オーバーレイ -->
+            <div id="upgrade-overlay" class="overlay" style="display: none;">
+                <div class="upgrade-modal">
+                    <div class="upgrade-header">
+                        <span class="upgrade-badge">SYSTEM UPGRADE</span>
+                        <h2>LEVEL UP!</h2>
+                        <p>防衛コアに導入するモジュールを1つ選択してください</p>
+                    </div>
+                    <div id="cards-container" class="cards-container">
+                        <!-- カードはJSで動的生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ゲームオーバーオーバーレイ -->
+            <div id="gameover-overlay" class="overlay" style="display: none;">
+                <div class="overlay-card danger">
+                    <div class="overlay-badge danger-badge">CORE DESTROYED</div>
+                    <h2>MISSION FAILED</h2>
+                    <div class="result-stats">
+                        <div class="result-row">
+                            <span>SURVIVED WAVES:</span>
+                            <strong id="result-wave">Wave 5</strong>
+                        </div>
+                        <div class="result-row">
+                            <span>ENEMIES DESTROYED:</span>
+                            <strong id="result-kills">142</strong>
+                        </div>
+                        <div class="result-row">
+                            <span>FINAL SCORE:</span>
+                            <strong id="result-score">28,400</strong>
+                        </div>
+                        <div class="result-row">
+                            <span>MAX LEVEL:</span>
+                            <strong id="result-level">LV.7</strong>
+                        </div>
+                    </div>
+                    <button id="restart-btn" class="primary-btn danger-btn" type="button">SYSTEM REBOOT</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- フッターヒント -->
+        <footer class="game-footer">
+            <p>💡 ヒント: 敵を撃破するとXPオーブが散らばります。コアの磁力で引き寄せて回収し、レベルアップでマルチバレルやビットを展開しよう！</p>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+:root {
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --paper: #0c1512;
+    --panel: rgba(18, 30, 24, 0.94);
+    --panel-sub: rgba(24, 40, 32, 0.85);
+    --line: rgba(52, 211, 153, 0.2);
+    --farm-green: #10b981;
+    --farm-soil: #58331b;
+    --farm-soil-wet: #382011;
+    --farm-soil-light: #7c4a2d;
+    --gold: #f59e0b;
+    --gold-glow: rgba(245, 158, 11, 0.35);
+    --sky-blue: #38bdf8;
+    --shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', 'DM Sans', -apple-system, sans-serif;
+    background-image:
+        radial-gradient(at 20% 15%, rgba(16, 185, 129, 0.12), transparent 45%),
+        radial-gradient(at 80% 85%, rgba(245, 158, 11, 0.08), transparent 45%),
+        radial-gradient(at 50% 50%, rgba(56, 189, 248, 0.05), transparent 60%);
+    padding: 16px 12px;
+}
+
+button, a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+/* ゲーム全体のシェル */
+.game-shell {
+    width: min(100% - 16px, 1080px);
+    margin: 8px auto;
+    padding: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(24px);
+}
+
+/* ヘッダー */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: var(--farm-green);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #a7f3d0, #34d399 50%, #fcd34d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.icon-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    border-color: var(--farm-green);
+}
+
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.home-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--farm-green);
+    transform: translateY(-2px);
+}
+
+/* スコアバー */
+.scorebar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) 44px;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-card span {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+}
+
+.stat-card strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+}
+
+#gold-label {
+    color: #fde68a;
+}
+
+.reset-btn {
+    align-self: stretch;
+    height: auto;
+}
+
+/* メッセージ */
+.message {
+    margin: 0 0 18px;
+    padding: 10px 16px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    color: #a7f3d0;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* ファームレイアウト */
+.farm-layout {
+    display: grid;
+    grid-template-columns: 290px 1fr 290px;
+    gap: 16px;
+    align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+    .farm-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+    .field-panel {
+        order: -1;
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 680px) {
+    .farm-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    background: var(--panel-sub);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    margin-bottom: 12px;
+}
+
+.panel-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* ツール＆種パレット */
+.section-title {
+    display: block;
+    font-size: 0.74rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.08em;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.tool-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tool-btn.active {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--farm-green);
+    color: #6ee7b7;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+}
+
+.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.action-btn {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--farm-green);
+}
+
+/* 種リスト */
+.seeds-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.seed-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.seed-card:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--farm-green);
+}
+
+.seed-card.active {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--farm-green);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+}
+
+.seed-card .s-icon {
+    font-size: 1.6rem;
+}
+
+.seed-info {
+    flex: 1;
+}
+
+.seed-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.seed-meta {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+}
+
+/* 中央: 畑グリッド */
+.field-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05), rgba(12, 21, 18, 0.98));
+    padding: 24px;
+}
+
+.field-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.field-grid {
+    display: grid;
+    gap: 12px;
+    justify-content: center;
+}
+
+.field-grid.size-3 {
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+}
+
+.field-grid.size-4 {
+    grid-template-columns: repeat(4, 82px);
+    grid-template-rows: repeat(4, 82px);
+}
+
+.field-grid.size-5 {
+    grid-template-columns: repeat(5, 68px);
+    grid-template-rows: repeat(5, 68px);
+}
+
+/* 畑タイル */
+.plot-tile {
+    position: relative;
+    border-radius: 12px;
+    background: var(--farm-soil);
+    border: 3px solid var(--farm-soil-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.18s ease;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.plot-tile:hover {
+    transform: translateY(-2px);
+    border-color: #a16207;
+}
+
+.plot-tile.wet {
+    background: var(--farm-soil-wet);
+    border-color: #63381e;
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.7), 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.plot-tile .crop-icon {
+    font-size: 2.2rem;
+    line-height: 1;
+    z-index: 2;
+    transition: transform 0.2s ease;
+}
+
+.field-grid.size-5 .plot-tile .crop-icon {
+    font-size: 1.7rem;
+}
+
+.plot-tile.ready .crop-icon {
+    animation: bounce 0.8s infinite alternate ease-in-out;
+}
+
+.plot-tile.has-crow {
+    border-color: #ef4444;
+}
+
+.crow-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 1.2rem;
+    animation: crowFlutter 0.4s infinite alternate;
+    z-index: 5;
+}
+
+.growth-bar {
+    position: absolute;
+    bottom: 4px;
+    left: 8px;
+    right: 8px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.growth-progress {
+    height: 100%;
+    background: var(--farm-green);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* 右側: 出荷＆強化 */
+.tab-switcher {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid var(--line);
+}
+
+.tab-content {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+/* 出荷コンテナ */
+.shipping-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.shipping-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+.ship-all-btn {
+    padding: 6px 12px;
+    background: var(--gold);
+    color: #1e1b4b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.78rem;
+    transition: all 0.2s ease;
+}
+
+.ship-all-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 10px var(--gold-glow);
+}
+
+.ship-all-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.shipping-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.shipping-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+
+.s-item-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.s-item-icon {
+    font-size: 1.4rem;
+}
+
+.s-item-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.s-item-count {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+}
+
+.ship-single-btn {
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fde68a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.ship-single-btn:hover {
+    background: rgba(245, 158, 11, 0.35);
+}
+
+/* アップグレードカード */
+.upgrades-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.upgrade-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.upgrade-card:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.upgrade-icon {
+    font-size: 1.8rem;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+}
+
+.upgrade-info {
+    flex: 1;
+}
+
+.upgrade-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 2px;
+}
+
+.upgrade-desc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+.upgrade-btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #a7f3d0;
+    font-weight: 700;
+    font-size: 0.78rem;
+    font-family: 'Space Mono', monospace;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.upgrade-btn:hover:not(:disabled) {
+    background: rgba(16, 185, 129, 0.35);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 12px rgba(16, 185, 129, 0.3);
+}
+
+.upgrade-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* アニメーション */
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-6px); }
+}
+
+@keyframes crowFlutter {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(8deg); }
+}

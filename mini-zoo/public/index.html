@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Zoo - 動物園経営シミュレーション</title>
+    <meta name="description" content="かわいい動物たちと施設を配置して来園者の満足度を上げよう！ほのぼのサファリパーク経営ゲーム。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI ZOO 055</p>
+                <h1>SAFARI TYCOON</h1>
+                <p class="subtitle">動物と施設を配置して満足度アップ！世界一のサファリパークを作ろう。</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="経営ステータス">
+            <div class="stat-card">
+                <span>FUNDS</span>
+                <strong id="funds-label">🪙 1,000</strong>
+            </div>
+            <div class="stat-card">
+                <span>VISITORS</span>
+                <strong id="visitors-label">👥 0人</strong>
+            </div>
+            <div class="stat-card">
+                <span>HAPPINESS</span>
+                <strong id="happiness-label">😊 100%</strong>
+            </div>
+            <div class="stat-card rating-card">
+                <span>PARK RANK</span>
+                <strong id="rating-label">⭐☆☆☆☆</strong>
+            </div>
+            <div class="stat-card">
+                <span>INCOME</span>
+                <strong id="income-label">+$12/s</strong>
+            </div>
+            <button id="reset-button" class="icon-button reset-btn" type="button" aria-label="リセット" title="最初からやり直す">↻</button>
+        </section>
+
+        <!-- メッセージ & クエストバー -->
+        <div class="quest-bar">
+            <span class="quest-badge">TARGET</span>
+            <p id="message" class="message-text">まずは歩道を延ばし、ウサギ牧場を配置して最初の来園者を迎えよう！</p>
+        </div>
+
+        <!-- パークビューポート -->
+        <section class="viewport-wrap" aria-label="動物園メインビュー">
+            <canvas id="zoo-canvas" width="840" height="520"></canvas>
+
+            <!-- キャンバス内オーバーレイ -->
+            <div class="canvas-overlay">
+                <div class="park-time" id="time-badge">Day 1 - 09:00</div>
+                <button id="feed-all-btn" class="quick-feed-btn" title="全動物に一括エサやり [F]">
+                    🥕 一括お世話
+                </button>
+            </div>
+
+            <!-- 星ランクアップ・クリアモーダル -->
+            <div id="rank-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+                <div class="modal-card">
+                    <div class="modal-icon" id="modal-icon">🌟</div>
+                    <h2 id="modal-title">RANK UP!</h2>
+                    <p id="modal-desc">パーク評価が★3つ星に昇格しました！</p>
+                    <div class="modal-reward">
+                        <span>達成ボーナス</span>
+                        <strong id="modal-reward-val">+ 🪙 500</strong>
+                    </div>
+                    <button id="modal-close-btn" class="primary-btn">経営を続ける</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 建設・配置コントロールパネル -->
+        <section class="control-panel" aria-label="建設パレット">
+            <!-- カテゴリタブ -->
+            <div class="palette-tabs">
+                <button class="tab-btn active" data-tab="animals">🐾 動物エリア [1]</button>
+                <button class="tab-btn" data-tab="facilities">🏬 売店・施設 [2]</button>
+                <button class="tab-btn" data-tab="decor">🌳 道・景観 [3]</button>
+                <button id="demolish-btn" class="tab-btn danger-tab" title="撤去モード [X]">🚜 撤去</button>
+            </div>
+
+            <!-- アイテムグリッド -->
+            <div class="items-grid" id="items-container">
+                <!-- JavaScriptで動的生成 -->
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

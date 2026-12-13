@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mini Dig - ネオン・コア・ドリラー (Neon Core Driller)</title>
+    <meta name="description" content="地中深く掘り進み希少鉱石を採掘！酸素管理とマシン強化で最深記録へ挑む地下採掘アクション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI DIG 068</p>
+                <h1>NEON CORE DRILLER</h1>
+                <p class="subtitle">地中深く掘り進み鉱石を採掘！マシンを強化して惑星の深部を目指せ</p>
+            </div>
+            <div class="header-actions">
+                <button id="shop-btn" class="shop-pill" type="button">🛠️ SHOP [U]</button>
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え">🔊</button>
+                <button id="pause-btn" class="icon-button" type="button" aria-label="ポーズ">⏸️</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <section class="scorebar" aria-label="採掘ステータス">
+            <div class="stat-card">
+                <span>DEPTH</span>
+                <strong id="depth-label">0m</strong>
+            </div>
+            <div class="stat-card">
+                <span>CREDITS</span>
+                <strong id="credits-label">$0</strong>
+            </div>
+            <div class="stat-card">
+                <span>OXYGEN</span>
+                <strong id="o2-label">100%</strong>
+            </div>
+            <div class="stat-card">
+                <span>HULL</span>
+                <strong id="hp-label">❤️❤️❤️</strong>
+            </div>
+            <div class="stat-card">
+                <span>MAX DEPTH</span>
+                <strong id="best-depth-label">0m</strong>
+            </div>
+        </section>
+
+        <div class="canvas-wrapper">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="768" height="576"></canvas>
+
+                <!-- スタートオーバーレイ -->
+                <div id="start-overlay" class="overlay active">
+                    <div class="modal">
+                        <div class="modal-badge">SUBTERRANEAN DRILL ACTION</div>
+                        <h2>NEON CORE DRILLER</h2>
+                        <p class="desc">ドリルで地層を掘り進み、レア鉱石を集めてマシンを強化！落石やマグマ、酸欠に気をつけて未踏の深度へ到達せよ！</p>
+
+                        <div class="controls-guide">
+                            <div class="guide-item">
+                                <span class="key-badge">A / D / S (← / → / ↓)</span>
+                                <span class="guide-action">左右・下へ掘削移動</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">W / ↑ / SPACE</span>
+                                <span class="guide-action">ジェットパック上昇</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">U / SHOP</span>
+                                <span class="guide-action">ドリル・酸素タンク強化ショップ</span>
+                            </div>
+                        </div>
+
+                        <div class="high-score-display">
+                            <span>BEST DEPTH: <strong id="start-best-depth">0m</strong></span>
+                            <span>HIGH SCORE: <strong id="start-high-score">0</strong></span>
+                        </div>
+
+                        <button id="start-btn" class="primary-btn">START EXCAVATION</button>
+                    </div>
+                </div>
+
+                <!-- ショップオーバーレイ -->
+                <div id="shop-overlay" class="overlay">
+                    <div class="modal shop-modal">
+                        <div class="modal-badge">UPGRADE BAY</div>
+                        <h2>MACHINE UPGRADES</h2>
+                        <p class="desc">所持クレジット: <strong id="shop-credits" style="color:#facc15;">$0</strong></p>
+
+                        <div class="shop-grid">
+                            <div class="shop-item">
+                                <div>
+                                    <strong>⚡ ドリル出力 <span id="lv-drill">Lv.1</span></strong>
+                                    <p>硬い岩盤の掘削速度が大幅アップ</p>
+                                </div>
+                                <button id="buy-drill" class="buy-btn" type="button">$80</button>
+                            </div>
+                            <div class="shop-item">
+                                <div>
+                                    <strong>🫧 酸素タンク <span id="lv-o2">Lv.1</span></strong>
+                                    <p>最大O2増加＆全回復</p>
+                                </div>
+                                <button id="buy-o2" class="buy-btn" type="button">$80</button>
+                            </div>
+                            <div class="shop-item">
+                                <div>
+                                    <strong>🚀 ジェット推進 <span id="lv-jet">Lv.1</span></strong>
+                                    <p>移動＆上昇スピード強化</p>
+                                </div>
+                                <button id="buy-jet" class="buy-btn" type="button">$90</button>
+                            </div>
+                            <div class="shop-item">
+                                <div>
+                                    <strong>💎 鉱石精製装置 <span id="lv-ore">Lv.1</span></strong>
+                                    <p>鉱石売却額 +35%（＆HP+1回復）</p>
+                                </div>
+                                <button id="buy-ore" class="buy-btn" type="button">$110</button>
+                            </div>
+                        </div>
+
+                        <button id="close-shop-btn" class="primary-btn">採掘に戻る</button>
+                    </div>
+                </div>
+
+                <!-- ポーズオーバーレイ -->
+                <div id="pause-overlay" class="overlay">
+                    <div class="modal">
+                        <h2>PAUSED</h2>
+                        <p>採掘作業一時停止中</p>
+                        <div class="modal-buttons">
+                            <button id="resume-btn" class="primary-btn">再開</button>
+                            <button id="restart-from-pause-btn" class="secondary-btn">最初から</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ゲームオーバーオーバーレイ -->
+                <div id="gameover-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge alert">DRILL LOST</div>
+                        <h2>MISSION ENDED</h2>
+                        <p class="desc" id="gameover-cause">酸素が尽きたか、機体が破損しました。</p>
+
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>到達深度</span>
+                                <strong id="res-depth">0m</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>採掘スコア</span>
+                                <strong id="res-score">0</strong>
+                            </div>
+                        </div>
+
+                        <div id="new-record-badge" class="new-record" style="display:none;">🏆 NEW RECORD!</div>
+
+                        <div class="modal-buttons">
+                            <button id="retry-btn" class="primary-btn">RETRY DIVE</button>
+                            <a class="secondary-btn" href="../../index.html">一覧へ戻る</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- モバイル用コントロール -->
+                <div class="touch-controls">
+                    <div class="dpad">
+                        <button id="btn-up" class="dpad-btn" type="button">▲</button>
+                        <div class="dpad-row">
+                            <button id="btn-left" class="dpad-btn" type="button">◀</button>
+                            <button id="btn-down" class="dpad-btn" type="button">▼</button>
+                            <button id="btn-right" class="dpad-btn" type="button">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            <p>⌨️ [A/D/S] 掘削移動 | [W/SPACE] ジェット上昇 | [U] アップグレードショップ | [P/ESC] ポーズ</p>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

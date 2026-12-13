@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Alchemy - 錬金術工房</title>
+    <meta name="description" content="4大元素から未知の物質を合成！レシピを開拓して工房を発展させる素材合成シミュレーション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI ALCHEMY 051</p>
+                <h1>ATELIER FORGE</h1>
+                <p class="subtitle">4大元素から未知の物質を調合し、依頼に応えて工房を繁栄させよ！</p>
+            </div>
+            <div class="header-actions">
+                <button id="grimoire-btn" class="action-btn" type="button" aria-label="魔導書（図鑑）" title="魔導書（図鑑を開く）">📖 図鑑</button>
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="工房ステータス">
+            <div class="stat-card">
+                <span>GOLD</span>
+                <strong id="gold-label">💰 10 G</strong>
+            </div>
+            <div class="stat-card">
+                <span>RANK</span>
+                <strong id="rank-label">🌱 見習い</strong>
+            </div>
+            <div class="stat-card">
+                <span>DISCOVERY</span>
+                <strong id="discovery-label">4 / 42 (10%)</strong>
+            </div>
+            <div class="stat-card">
+                <span>REPUTATION</span>
+                <strong id="reputation-label">🏆 0 ★</strong>
+            </div>
+            <button id="reset-button" class="icon-button reset-btn" type="button" aria-label="リセット" title="最初からやり直す">↻</button>
+        </section>
+
+        <!-- メッセージバナー -->
+        <p id="message" class="message" role="status">素材を選んで釜に入れ、[調合] を押して新しい物質を生み出そう！</p>
+
+        <!-- メインゲームエリア -->
+        <div class="alchemy-workspace">
+            <!-- 左側: 素材インベントリ -->
+            <section class="panel materials-panel" aria-label="素材インベントリ">
+                <div class="panel-header">
+                    <h2>素材一覧</h2>
+                    <span id="material-count-tag" class="badge">4 種</span>
+                </div>
+                <div class="category-tabs" id="category-tabs">
+                    <button class="cat-btn active" data-cat="all">すべて</button>
+                    <button class="cat-btn" data-cat="element">元素</button>
+                    <button class="cat-btn" data-cat="nature">自然</button>
+                    <button class="cat-btn" data-cat="material">物質</button>
+                    <button class="cat-btn" data-cat="crafted">工芸</button>
+                    <button class="cat-btn" data-cat="mystic">神秘</button>
+                </div>
+                <div class="materials-grid" id="materials-grid">
+                    <!-- JavaScriptで動的生成 -->
+                </div>
+            </section>
+
+            <!-- 中央: 錬金釜（大釜・コルドロン） -->
+            <section class="panel cauldron-panel" aria-label="錬金釜">
+                <div class="cauldron-container">
+                    <canvas id="cauldron-canvas" width="340" height="260"></canvas>
+                    <div class="cauldron-slots">
+                        <div class="slot" id="slot-1" title="クリックで取り外し">
+                            <span class="slot-placeholder">素材 1</span>
+                        </div>
+                        <span class="slot-plus">+</span>
+                        <div class="slot" id="slot-2" title="クリックで取り外し">
+                            <span class="slot-placeholder">素材 2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cauldron-controls">
+                    <button id="clear-btn" class="secondary-btn" type="button">クリア</button>
+                    <button id="transmute-btn" class="primary-btn" type="button" disabled>⚡ 調合する</button>
+                </div>
+
+                <!-- 最新の合成結果 -->
+                <div id="result-display" class="result-display empty">
+                    <span class="result-hint">素材を2つ選んで調合を開始してください</span>
+                </div>
+            </section>
+
+            <!-- 右側: 依頼と工房アップグレード -->
+            <section class="panel management-panel" aria-label="依頼と工房">
+                <div class="tab-switcher">
+                    <button class="tab-btn active" id="tab-orders-btn">📜 依頼掲示板</button>
+                    <button class="tab-btn" id="tab-upgrades-btn">🛠️ 工房強化</button>
+                </div>
+
+                <!-- 依頼リスト -->
+                <div class="tab-content active" id="orders-content">
+                    <div class="orders-list" id="orders-list">
+                        <!-- JavaScriptで動的生成 -->
+                    </div>
+                </div>
+
+                <!-- 工房強化リスト -->
+                <div class="tab-content" id="upgrades-content">
+                    <div class="upgrades-list" id="upgrades-list">
+                        <!-- JavaScriptで動的生成 -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 図鑑モーダル (Grimoire) -->
+        <div id="grimoire-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="grimoire-title">
+            <div class="modal-backdrop" id="modal-close-backdrop"></div>
+            <div class="modal-card">
+                <div class="modal-header">
+                    <div>
+                        <h2 id="grimoire-title">📖 錬金術の大魔導書 (Grimoire)</h2>
+                        <p class="modal-subtitle">これまでに解き明かしたレシピと素材の全記録</p>
+                    </div>
+                    <button id="modal-close-btn" class="icon-button" type="button" aria-label="閉じる">✕</button>
+                </div>
+                <div class="grimoire-stats">
+                    <span>発見率: <strong id="grimoire-progress">0%</strong></span>
+                    <span>登録数: <strong id="grimoire-counts">0 / 0</strong></span>
+                </div>
+                <div class="grimoire-grid" id="grimoire-grid">
+                    <!-- JavaScriptで動的生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 祝賀モーダル (賢者の石完成) -->
+        <div id="victory-modal" class="modal hidden" role="dialog" aria-modal="true">
+            <div class="modal-card victory-card">
+                <div class="victory-icon">💎✨</div>
+                <h2>伝説の錬金術師</h2>
+                <p>万物の究極『賢者の石』の錬成に成功しました！<br>あなたの名は錬金術の歴史に永遠に刻まれます。</p>
+                <div class="victory-stats" id="victory-stats">
+                    <!-- JavaScriptで動的生成 -->
+                </div>
+                <button id="victory-continue-btn" class="primary-btn">研究を続ける</button>
+            </div>
+        </div>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>

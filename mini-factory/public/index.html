@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Factory - Conveyor Craft</title>
+    <meta name="description" content="ベルトコンベアを繋いで製品を仕分け！工場ラインを設計する物流パズル＆シミュレーション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI FACTORY 057</p>
+                <h1>CONVEYOR CRAFT</h1>
+                <p class="subtitle">ベルトコンベアを配置して工場ラインを完成させ、製品を正しい出荷口へ届けよう！</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="工場ラインステータス">
+            <div class="stat-card stage-card">
+                <span>STAGE</span>
+                <select id="stage-select" class="stage-dropdown">
+                    <option value="0">1. 一本道の仕分け</option>
+                    <option value="1">2. 色別の仕分け</option>
+                    <option value="2">3. 三色全仕分け</option>
+                    <option value="3">4. 合流ライン</option>
+                    <option value="4">5. 混合ライン仕分け</option>
+                </select>
+            </div>
+            <div class="stat-card">
+                <span>BUDGET</span>
+                <strong id="budget-label">12 枚</strong>
+            </div>
+            <div class="stat-card">
+                <span>SHIPPED</span>
+                <strong id="shipped-label">0 / 6</strong>
+            </div>
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0 pt</strong>
+            </div>
+            <div class="stat-card mistake-card">
+                <span>MISTAKES</span>
+                <strong id="mistake-label">0 回</strong>
+            </div>
+            <div class="header-btn-group">
+                <button id="undo-btn" class="icon-button" title="元に戻す [Ctrl+Z]">↩️</button>
+                <button id="reset-button" class="icon-button" title="ステージをリセット">↻</button>
+            </div>
+        </section>
+
+        <!-- メッセージバー -->
+        <p id="message" class="message" role="status">ベルトを配置して IN から OUT までルートを繋ごう。[SPACE] でラインを稼働させよう！</p>
+
+        <!-- メインビューポート（キャンバス） -->
+        <section class="viewport-wrap" aria-label="工場フロアモニター">
+            <canvas id="factory-canvas" width="840" height="480"></canvas>
+
+            <!-- リザルトモーダル -->
+            <div id="result-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+                <div class="result-card">
+                    <div class="result-icon" id="res-icon">🏭</div>
+                    <h2 id="res-title">STAGE CLEAR!</h2>
+                    <p id="res-desc">全製品の出荷に成功しました！</p>
+                    <div class="result-stats">
+                        <div class="r-stat">
+                            <span>獲得スコア</span>
+                            <strong id="res-score">0 pt</strong>
+                        </div>
+                        <div class="r-stat">
+                            <span>ミス回数</span>
+                            <strong id="res-mistakes">0 回</strong>
+                        </div>
+                    </div>
+                    <div class="modal-buttons">
+                        <button id="modal-retry-btn" class="secondary-btn">もう一度</button>
+                        <button id="modal-next-btn" class="primary-btn">次のステージへ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 建設パレット & 実行コントロール -->
+        <section class="control-panel" aria-label="ベルト配置パレット">
+            <!-- ベルト方向ボタン -->
+            <div class="tool-group">
+                <span class="group-title">ベルトコンベア</span>
+                <div class="btn-row">
+                    <button class="tool-btn tile-btn active" data-tile="belt_r" title="右送りベルト [R]">
+                        <span>▶</span><small>右 [R]</small>
+                    </button>
+                    <button class="tool-btn tile-btn" data-tile="belt_l" title="左送りベルト [L]">
+                        <span>◀</span><small>左 [L]</small>
+                    </button>
+                    <button class="tool-btn tile-btn" data-tile="belt_u" title="上送りベルト [U]">
+                        <span>▲</span><small>上 [U]</small>
+                    </button>
+                    <button class="tool-btn tile-btn" data-tile="belt_d" title="下送りベルト [D]">
+                        <span>▼</span><small>下 [D]</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 特殊タイル -->
+            <div class="tool-group">
+                <span class="group-title">特殊タイル</span>
+                <div class="btn-row">
+                    <button class="tool-btn tile-btn" data-tile="filter_r" title="赤フィルター（赤のみ通す）">
+                        <span>🔴</span><small>赤フィルター</small>
+                    </button>
+                    <button class="tool-btn tile-btn" data-tile="filter_b" title="青フィルター（青のみ通す）">
+                        <span>🔵</span><small>青フィルター</small>
+                    </button>
+                    <button class="tool-btn tile-btn" data-tile="filter_g" title="緑フィルター（緑のみ通す）">
+                        <span>🟢</span><small>緑フィルター</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 編集 -->
+            <div class="tool-group edit-group">
+                <span class="group-title">編集</span>
+                <div class="btn-row">
+                    <button id="eraser-btn" class="tool-btn" title="消しゴム [E]">
+                        <span>🧹</span><small>消しゴム [E]</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 実行ボタン -->
+            <div class="tool-group run-group">
+                <span class="group-title">ライン制御</span>
+                <button id="run-btn" class="run-play-btn">
+                    <span class="btn-icon">▶️</span>
+                    <div class="btn-texts">
+                        <strong class="btn-title">ラインを稼働させる</strong>
+                        <span class="btn-sub">[SPACE]</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

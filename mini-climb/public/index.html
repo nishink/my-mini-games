@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mini Climb - サミット・クライマー (Summit Climber)</title>
+    <meta name="description" content="崩落する峻険な絶壁を登り続けろ！落石や崩れる足場を回避し、ウォールキックを駆使して前人未踏の頂を目指す縦スクロール・クライミングアクション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI CLIMB 063</p>
+                <h1>SUMMIT CLIMBER</h1>
+                <p class="subtitle">絶壁を跳び登れ！降り注ぐ落石をかわすサバイバル登攀アクション</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <button id="pause-btn" class="icon-button" type="button" aria-label="ポーズ" title="一時停止">⏸️</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- ステータスバー -->
+        <section class="scorebar" aria-label="登攀ステータス">
+            <div class="stat-card">
+                <span>ALTITUDE</span>
+                <strong id="alt-label">0<small>m</small></strong>
+            </div>
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>GEMS</span>
+                <strong id="gems-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>HELMET</span>
+                <strong id="helmet-label" class="helmet-off">NONE</strong>
+            </div>
+            <div class="stat-card">
+                <span>ZONE</span>
+                <strong id="zone-label">VALLEY</strong>
+            </div>
+        </section>
+
+        <!-- ゲーム画面キャンバス -->
+        <div class="canvas-wrapper">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="600" height="800"></canvas>
+                
+                <!-- スタートオーバーレイ -->
+                <div id="start-overlay" class="overlay active">
+                    <div class="modal">
+                        <div class="modal-badge">MOUNTAIN SURVIVAL</div>
+                        <h2>SUMMIT CLIMBER</h2>
+                        <p class="desc">猛吹雪と落石が降り注ぐ絶壁を登り、頂を目指せ！下から迫る濃霧に追いつかれる前に上へ駆け登れ！</p>
+                        
+                        <div class="controls-guide">
+                            <div class="guide-item">
+                                <span class="key-badge">A / D / ← / →</span>
+                                <span class="guide-action">左右移動 (壁に触れて壁滑り)</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">W / ↑ / SPACE</span>
+                                <span class="guide-action">ジャンプ / 壁蹴り (Wall Kick)</span>
+                            </div>
+                            <div class="guide-item">
+                                <span class="key-badge">⚠️ 警告サイン</span>
+                                <span class="guide-action">上空からの落石に注意！</span>
+                            </div>
+                        </div>
+
+                        <div class="high-score-display">
+                            <span>BEST ALTITUDE: <strong id="start-best-alt">0m</strong></span>
+                            <span>HIGH SCORE: <strong id="start-high-score">0</strong></span>
+                        </div>
+
+                        <button id="start-btn" class="primary-btn">CLIMB START</button>
+                    </div>
+                </div>
+
+                <!-- ポーズオーバーレイ -->
+                <div id="pause-overlay" class="overlay">
+                    <div class="modal">
+                        <h2>PAUSED</h2>
+                        <p>一時停止中</p>
+                        <div class="modal-buttons">
+                            <button id="resume-btn" class="primary-btn">再開</button>
+                            <button id="restart-from-pause-btn" class="secondary-btn">リトライ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ゲームオーバーオーバーレイ -->
+                <div id="gameover-overlay" class="overlay">
+                    <div class="modal">
+                        <div class="modal-badge alert">EXPEDITION FAILED</div>
+                        <h2>FALLEN</h2>
+                        <p class="desc" id="gameover-cause">落石に直撃したか、足場を踏み外しました。</p>
+
+                        <div class="result-stats">
+                            <div class="res-item">
+                                <span>到達高度</span>
+                                <strong id="res-alt">0 m</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>最終スコア</span>
+                                <strong id="res-score">0</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>獲得ジェム</span>
+                                <strong id="res-gems">0</strong>
+                            </div>
+                            <div class="res-item">
+                                <span>到達ゾーン</span>
+                                <strong id="res-zone">VALLEY</strong>
+                            </div>
+                        </div>
+
+                        <div id="new-record-badge" class="new-record" style="display:none;">🏆 NEW RECORD!</div>
+
+                        <div class="modal-buttons">
+                            <button id="retry-btn" class="primary-btn">CLIMB AGAIN</button>
+                            <a class="secondary-btn" href="../../index.html">一覧へ戻る</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- タッチ / モバイル用オンスクリーンコントローラー -->
+                <div class="touch-controls">
+                    <div class="touch-left-group">
+                        <button id="btn-left" class="touch-btn touch-move" type="button">
+                            <span class="touch-icon">◀</span>
+                            <span>LEFT</span>
+                        </button>
+                        <button id="btn-right" class="touch-btn touch-move" type="button">
+                            <span class="touch-icon">▶</span>
+                            <span>RIGHT</span>
+                        </button>
+                    </div>
+                    <button id="btn-jump" class="touch-btn touch-jump" type="button">
+                        <span class="touch-icon">▲</span>
+                        <span>JUMP</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- フッター情報 -->
+        <footer class="game-footer">
+            <p>⌨️ 操作: [A/D/←/→] 左右移動 | [W/↑/Space] ジャンプ・壁蹴り | [P/ESC] ポーズ</p>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Traffic - 交通整理シミュレーション</title>
+    <meta name="description" content="信号をタイミングよく切り替えて事故と渋滞を防げ！都市交差点をコントロールする交通シミュレーション。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI TRAFFIC 053</p>
+                <h1>CROSSROAD RUSH</h1>
+                <p class="subtitle">信号を切り替えて衝突と大渋滞を防げ！都市交通管制シミュレーション。</p>
+            </div>
+            <div class="header-actions">
+                <button id="sound-btn" class="icon-button" type="button" aria-label="サウンド切り替え" title="サウンドON/OFF">🔊</button>
+                <a class="home-button" href="../../index.html">一覧へ</a>
+            </div>
+        </header>
+
+        <!-- スコア・ステータスバー -->
+        <section class="scorebar" aria-label="交通管制情報">
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score-label">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>PASSED</span>
+                <strong id="passed-label">0 台</strong>
+            </div>
+            <div class="stat-card">
+                <span>LEVEL</span>
+                <strong id="level-label">1</strong>
+            </div>
+            <div class="stat-card combo-card">
+                <span>COMBO</span>
+                <strong id="combo-label">x1.0</strong>
+            </div>
+            <div class="stat-card lives-card">
+                <span>LIVES</span>
+                <div class="lives" id="lives-display">
+                    <span>❤️</span><span>❤️</span><span>❤️</span>
+                </div>
+            </div>
+            <button id="reset-button" class="icon-button reset-btn" type="button" aria-label="リセット" title="最初からやり直す">↻</button>
+        </section>
+
+        <!-- メッセージ -->
+        <p id="message" class="message" role="status">[SPACE] または下のボタンを押して信号を切り替え、安全に車を通過させよう！</p>
+
+        <!-- ゲームキャンバスビューポート -->
+        <section class="viewport-wrap" aria-label="交差点モニター">
+            <canvas id="traffic-canvas" width="800" height="540"></canvas>
+
+            <!-- ゲームオーバー・リザルトモーダル -->
+            <div id="gameover-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+                <div class="gameover-card">
+                    <div class="gameover-icon" id="gameover-icon">💥</div>
+                    <h2 id="gameover-title">交通管制失敗！</h2>
+                    <p id="gameover-reason">交差点で大規模な多重衝突事故が発生しました。</p>
+                    <div class="result-stats">
+                        <div class="r-stat">
+                            <span>最終スコア</span>
+                            <strong id="res-score">0</strong>
+                        </div>
+                        <div class="r-stat">
+                            <span>通過台数</span>
+                            <strong id="res-passed">0 台</strong>
+                        </div>
+                        <div class="r-stat">
+                            <span>到達レベル</span>
+                            <strong id="res-level">1</strong>
+                        </div>
+                    </div>
+                    <button id="restart-btn" class="primary-btn">再挑戦する</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 操作コントロールパネル -->
+        <section class="control-panel" aria-label="信号コントローラー">
+            <button id="switch-btn" class="switch-main-btn" type="button">
+                <span class="btn-icon">🚦</span>
+                <div class="btn-texts">
+                    <strong class="btn-title">信号を切り替える</strong>
+                    <span class="btn-sub">[SPACE] またはタップ</span>
+                </div>
+            </button>
+
+            <div class="lights-indicator">
+                <div class="light-group" id="ns-indicator">
+                    <span class="group-label">南北 (N-S)</span>
+                    <span class="light-pill green" id="ns-light-pill">GO 🟢</span>
+                </div>
+                <div class="vs-divider">⇄</div>
+                <div class="light-group" id="ew-indicator">
+                    <span class="group-label">東西 (E-W)</span>
+                    <span class="light-pill red" id="ew-light-pill">STOP 🔴</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>
