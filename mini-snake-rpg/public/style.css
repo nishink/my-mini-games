@@ -1,0 +1,191 @@
+:root {
+  --ink: #102119;
+  --green: #2dd36f;
+  --lime: #a7f432;
+  --gold: #ffc857;
+  --cream: #f5f0d8;
+  --panel: #f4edcf;
+  --red: #e85d52;
+  --line: #b9b58e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #dcdab8;
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  touch-action: none;
+}
+
+.game-shell {
+  height: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 8px 12px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,.5), transparent 22%),
+    linear-gradient(135deg, #e8e6c8, #cdd5ac);
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  min-height: 54px;
+}
+
+.back, .icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+
+.brand { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.brand-icon {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--green);
+  font-size: 22px;
+}
+.brand div { display: flex; flex-direction: column; line-height: 1.05; }
+.brand div span { font-family: Georgia, serif; font-size: 19px; font-weight: 900; letter-spacing: 1px; }
+.brand small { margin-top: 4px; color: #647456; font-size: 10px; letter-spacing: 2px; }
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.status-card {
+  min-width: 0;
+  height: 58px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: rgba(245,240,216,.92);
+  padding: 6px 8px;
+  box-shadow: 2px 2px 0 rgba(16,33,25,.55);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.status-card > span { font-size: 9px; font-weight: 900; letter-spacing: 1px; }
+.status-card strong { font-family: Georgia, serif; font-size: 18px; align-self: center; }
+.status-card strong b { font: inherit; }
+.bar { height: 5px; border-radius: 99px; background: #b9b58e; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width .25s; }
+.hp-card .bar i { background: var(--red); }
+
+.stage {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 28px minmax(0, 1fr);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #173629;
+  box-shadow: 5px 5px 0 rgba(16,33,25,.75);
+}
+.stage-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 10px;
+  background: var(--ink); color: var(--cream);
+  font-size: 11px; font-weight: 800;
+}
+#bossRemaining { color: var(--gold); }
+.canvas-wrap { min-height: 0; position: relative; display: grid; place-items: center; background: #173629; }
+#gameCanvas {
+  display: block;
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute; inset: 0; z-index: 20;
+  display: none; place-items: center;
+  background: rgba(16,33,25,.78);
+  backdrop-filter: blur(3px);
+}
+.overlay.active { display: grid; }
+.dialog {
+  width: min(330px, 82%);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--cream);
+  box-shadow: 8px 8px 0 var(--ink);
+  text-align: center;
+  padding: 22px;
+}
+.dialog.compact { max-width: 300px; }
+.dialog-icon {
+  width: 64px; height: 64px; margin: 0 auto 8px;
+  display: grid; place-items: center; border: 3px solid var(--ink);
+  border-radius: 50%; background: var(--green); font-size: 34px;
+}
+.kicker { color: #6f7658; font-size: 10px; font-weight: 900; letter-spacing: 3px; }
+.dialog h1 { margin: 8px 0; font-family: Georgia, serif; font-size: 38px; line-height: .9; }
+.dialog p { font-size: 12px; line-height: 1.6; }
+.primary {
+  width: 100%; margin-top: 12px; border: 2px solid var(--ink); border-radius: 10px;
+  background: var(--lime); color: var(--ink); min-height: 46px;
+  font-weight: 900; cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+}
+.primary:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+
+.bottom {
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+.log {
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--cream);
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.4;
+  box-shadow: 2px 2px 0 var(--ink);
+  align-self: center;
+}
+.touch-controls { display: flex; flex-direction: column; align-items: center; }
+.touch-controls div { display: flex; }
+.touch-controls button {
+  width: 43px; height: 43px; margin: 2px;
+  border: 2px solid var(--ink); border-radius: 9px;
+  background: var(--cream); color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 13px; cursor: pointer;
+}
+.touch-controls button:active { background: var(--lime); transform: translate(1px,1px); }
+
+@media (max-height: 620px) {
+  .game-shell { gap: 4px; padding: 4px 8px; }
+  .topbar { min-height: 44px; }
+  .brand-icon, .back, .icon-btn { width: 34px; height: 34px; }
+  .status-card { height: 48px; }
+  .bottom { min-height: 54px; }
+  .touch-controls button { width: 36px; height: 36px; }
+  .dialog { padding: 12px 18px; }
+  .dialog-icon { width: 48px; height: 48px; font-size: 26px; }
+  .dialog h1 { font-size: 30px; }
+}

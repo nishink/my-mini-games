@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>ネオンビート | MINI RHYTHM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="back" href="../../index.html">← ゲーム一覧</a>
+      <div class="title"><span class="eyebrow">MINI GAME 82 · GROOVE SESSION</span><h1>ネオンビート</h1><p>光るレーンに合わせて、ビートを刻もう。</p></div>
+      <button class="sound" id="sound" type="button" aria-label="サウンド切り替え">♫ <span>ON</span></button>
+    </header>
+    <section class="stage">
+      <div class="stage-top"><div class="song"><span class="disc">◉</span><div><strong>Midnight Drive</strong><small>NEON ORIGINAL · 77 BPM</small></div></div><div class="beat-count"><strong id="beat">—</strong><span>BEAT</span></div></div>
+      <div class="meter"><span id="meter"></span></div>
+      <div class="playfield" id="playfield">
+        <div class="guide"><span>♪</span><b id="guide">START を押すと曲が始まるよ</b><small id="timing">拍の少し前から入力OK</small></div>
+        <div class="lanes">
+          <button class="lane lane-0" data-lane="0" type="button" aria-label="レーン D"><span class="light"></span><span class="note-icon">●</span><kbd>D</kbd></button>
+          <button class="lane lane-1" data-lane="1" type="button" aria-label="レーン F"><span class="light"></span><span class="note-icon">●</span><kbd>F</kbd></button>
+          <button class="lane lane-2" data-lane="2" type="button" aria-label="レーン J"><span class="light"></span><span class="note-icon">●</span><kbd>J</kbd></button>
+          <button class="lane lane-3" data-lane="3" type="button" aria-label="レーン K"><span class="light"></span><span class="note-icon">●</span><kbd>K</kbd></button>
+        </div>
+        <div class="hit-line"><span>HIT</span></div>
+        <div class="judge" id="judge" aria-live="polite">READY</div>
+        <div class="burst" id="burst"></div>
+      </div>
+      <div class="scorebar"><div><span>SCORE</span><strong id="score">000000</strong></div><div><span>COMBO</span><strong><b id="combo">0</b><small> MAX <i id="max-combo">0</i></small></strong></div><div><span>ACCURACY</span><strong id="accuracy">—</strong></div></div>
+    </section>
+    <div class="action-row"><p id="message" role="status">全16拍を叩ききってハイスコアを目指そう。</p><button id="start" type="button">▶ <span>START</span></button></div>
+    <p class="keys-hint"><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd> キーでもプレイできます</p>
+    <div class="overlay hidden" id="result" role="dialog" aria-modal="true"><div class="result-card"><span class="eyebrow">SESSION CLEAR</span><h2 id="result-title">GOOD GROOVE!</h2><div class="result-score" id="result-score">000000</div><p id="result-copy"></p><button id="again" type="button">もう一度プレイ</button></div></div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

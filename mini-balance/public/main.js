@@ -1,0 +1,13 @@
+const objects=[{icon:"📦",name:"箱",weight:3},{icon:"🍎",name:"りんご",weight:1},{icon:"🏀",name:"ボール",weight:2},{icon:"🧸",name:"ぬいぐるみ",weight:2},{icon:"🪨",name:"石",weight:4}];
+const $=id=>document.getElementById(id);let placed=[],selected=null,side=0,over=false;
+function torque(){return placed.reduce((sum,item)=>sum+item.weight*item.side,0)}
+function render(){const available=objects.filter(item=>!placed.some(p=>p.name===item.name));$("choices").innerHTML=available.map(item=>`<button class="choice${selected===item.name?" selected":""}" data-item="${item.name}" aria-label="${item.name} 重さ${item.weight}">${item.icon}<small>${item.weight}</small></button>`).join("");
+ $("choices").querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>{if(over)return;selected=button.dataset.item;render();}));
+ $("stack").innerHTML=placed.map((item,i)=>`<span class="object" style="left:${50+item.side*28}%;top:calc(62% - ${i*34}px)">${item.icon}</span>`).join("");
+ const balance=torque(),tilt=Math.max(-20,Math.min(20,balance*2.7));$("scene").style.setProperty("--tilt",`${tilt}deg`);$("progress").innerHTML=`のせた数 <b>${placed.length} / ${objects.length}</b>`;$("status").textContent=over?"くずれちゃった！":Math.abs(balance)>4?"あぶない！"+(balance<0?"左":"右")+"に傾いてる":Math.abs(balance)>1?"少しかたむいてる":"板は安定中";
+ $("place").disabled=over||selected===null;$("choices").querySelectorAll("button").forEach(button=>button.disabled=over);if(placed.length===objects.length&&!over){$("message").textContent="大成功！5つ全部を落とさずに積めたよ。";$("place").disabled=true;}
+}
+document.querySelectorAll("[data-side]").forEach(button=>button.addEventListener("click",()=>{if(over)return;side=Number(button.dataset.side);document.querySelectorAll("[data-side]").forEach(item=>item.classList.toggle("active",item===button));}));
+$("place").addEventListener("click",()=>{if(!selected||over)return;const item=objects.find(value=>value.name===selected);placed.push({...item,side});selected=null;const balance=torque();if(Math.abs(balance)>7){over=true;$("message").textContent="傾きすぎて崩れちゃった！位置を工夫してもう一度。";}else if(placed.length===objects.length){$("message").textContent="大成功！5つ全部を落とさずに積めたよ。";}else $("message").textContent=`${item.icon}をのせたよ。次のものもバランスよく！`;render();});
+$("restart").addEventListener("click",()=>{placed=[];selected=null;side=0;over=false;$("message").textContent="オブジェクトを選んで、置く位置を決めよう。";document.querySelectorAll("[data-side]").forEach(button=>button.classList.toggle("active",button.dataset.side==="0"));render();});
+document.querySelector('[data-side="0"]').classList.add("active");$("message").textContent="オブジェクトを選んで、置く位置を決めよう。";render();

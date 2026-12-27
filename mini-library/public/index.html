@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#171c2a">
+  <title>Mini Library - 古代図書館の司書</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../index.html" aria-label="コレクションへ戻る">←</a>
+      <div class="brand">
+        <span class="brand-icon">📚</span>
+        <div><strong>ARCANE ARCHIVE</strong><small>古代図書館の司書</small></div>
+      </div>
+      <span class="best-chip">BEST <strong id="bestScore">0</strong></span>
+    </header>
+
+    <section class="stats">
+      <div><span>KNOWLEDGE</span><strong id="score">0</strong></div>
+      <div><span>TIME</span><strong id="time">60</strong></div>
+      <div><span>COMBO</span><strong id="combo">0</strong></div>
+      <div><span>MISS</span><strong id="lives">♥ ♥ ♥</strong></div>
+    </section>
+
+    <section class="library">
+      <div class="library-head">
+        <div><span class="eyebrow">ARCHIVE FLOOR 03</span><h1>書架を整理しよう</h1></div>
+        <span id="status" class="status">準備中</span>
+      </div>
+      <div class="reading-desk">
+        <div class="desk-lamp"></div>
+        <div class="open-book">
+          <div id="bookIcon" class="book-icon">📖</div>
+          <div class="book-details">
+            <span id="bookTag" class="book-tag">魔導書</span>
+            <strong id="bookTitle">星詠みの書</strong>
+            <p id="bookClue">表紙の紋章と属性を見て、正しい書架へ。</p>
+          </div>
+          <span id="bookRune" class="book-rune">✦</span>
+        </div>
+        <div class="desk-edge"></div>
+        <div id="feedback" class="feedback">書架を選んで分類しよう</div>
+      </div>
+      <div class="progress-area">
+        <div class="progress-label"><span>今日の整理</span><strong id="sortedCount">0 冊</strong></div>
+        <div class="progress-track"><i id="progress"></i></div>
+      </div>
+      <div id="shelves" class="shelves">
+        <button class="shelf" data-category="flame" type="button" aria-label="炎の魔法書の書架">
+          <span class="shelf-symbol">🔥</span><strong>炎の魔法</strong><small>1</small><i class="shelf-wood"></i>
+        </button>
+        <button class="shelf" data-category="tide" type="button" aria-label="水の魔法書の書架">
+          <span class="shelf-symbol">💧</span><strong>水の魔法</strong><small>2</small><i class="shelf-wood"></i>
+        </button>
+        <button class="shelf" data-category="grove" type="button" aria-label="森の魔法書の書架">
+          <span class="shelf-symbol">🌿</span><strong>森の魔法</strong><small>3</small><i class="shelf-wood"></i>
+        </button>
+      </div>
+      <p class="hint">本の属性を見極めよう <span>キー 1・2・3 にも対応</span></p>
+    </section>
+
+    <footer>正しく分類してコンボを繋ぎ、図書館の知識を集めよう。</footer>
+  </main>
+
+  <div id="overlay" class="overlay active">
+    <div class="modal">
+      <span class="modal-icon">📚</span>
+      <p class="eyebrow">LIBRARIAN'S CHALLENGE</p>
+      <h2 id="modalTitle">古代図書館へようこそ</h2>
+      <p id="modalText">魔法書を属性ごとの書架へ分類しよう。正解で知識点、5連続正解で時間ボーナス。間違いは3回まで。</p>
+      <div id="result" class="result hidden"></div>
+      <button id="startBtn" class="primary">整理を始める</button>
+      <a href="../../index.html" class="home-link">ゲーム一覧へ戻る</a>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

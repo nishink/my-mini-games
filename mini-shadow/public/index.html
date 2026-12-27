@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ミニかげクイズ</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="game"><a class="back" href="../../index.html">← ゲーム一覧へ</a>
+  <header><p class="eyebrow">MINI GAME 86</p><h1>🌒 ミニかげクイズ</h1><p>この影、なーんだ？ 形をよく見て選ぼう。</p></header>
+  <div class="scorebar"><span id="progress">1 / 8 問</span><span>正解 <b id="score">0</b></span></div>
+  <section class="card"><canvas id="shadow" width="360" height="220" aria-label="クイズの影"></canvas><p id="prompt">影の正体を選んでね</p><div id="choices" class="choices"></div><p id="feedback" role="status" aria-live="polite"></p></section>
+  <section id="result" class="result hidden"><div class="trophy">🏆</div><h2>クイズおしまい！</h2><p>8問中 <b id="finalScore">0</b> 問正解</p><button id="again">もう一度あそぶ</button></section>
+  <p class="foot">影の輪郭がヒントだよ。あわてず観察してね。</p>
+</main><script src="main.js"></script></body></html>

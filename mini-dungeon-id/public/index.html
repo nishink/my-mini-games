@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Mini Dungeon Idle</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header>
+      <a class="back" href="../../index.html" aria-label="コレクションへ戻る">←</a>
+      <div class="brand">
+        <span class="brand-mark">D</span>
+        <div><strong>DUNGEON IDLE</strong><small>深き地下の放置冒険</small></div>
+      </div>
+      <button id="speedBtn" class="speed-btn">×1</button>
+    </header>
+
+    <section class="summary-grid">
+      <div class="summary"><span>GOLD</span><strong id="goldValue">0</strong></div>
+      <div class="summary"><span>RELICS</span><strong id="relicValue">0</strong></div>
+      <div class="summary"><span>HERO LV</span><strong id="heroLevel">1</strong></div>
+    </section>
+
+    <section class="dungeon-panel">
+      <div class="zone-head">
+        <div>
+          <span>NOW EXPLORING</span>
+          <strong id="zoneName">苔むす迷宮</strong>
+        </div>
+        <div class="floor-badge">地下 <strong id="floorValue">1</strong> 階</div>
+      </div>
+
+      <div class="battle-field">
+        <div class="field-stars"></div>
+        <div class="hero-side">
+          <div class="hero-aura"></div>
+          <div id="heroSprite" class="hero-sprite">🛡️</div>
+          <div class="unit-name">勇者</div>
+          <div class="hp-track"><i id="heroHpBar"></i></div>
+          <span id="heroHpText">100 / 100</span>
+        </div>
+        <div class="vs">VS</div>
+        <div class="enemy-side">
+          <div id="enemySprite" class="enemy-sprite">🧟</div>
+          <div id="enemyName" class="unit-name">スケルトン</div>
+          <div class="hp-track enemy"><i id="enemyHpBar"></i></div>
+          <span id="enemyHpText">40 / 40</span>
+        </div>
+        <div id="battleLog" class="battle-log">探索を始めよう。</div>
+      </div>
+    </section>
+
+    <section class="control-panel">
+      <button id="exploreBtn" class="explore-btn">探索開始</button>
+      <div class="progress-box">
+        <div class="progress-head"><span>深部への進行</span><strong id="progressText">0 / 5</strong></div>
+        <div class="progress-track"><i id="progressBar"></i></div>
+      </div>
+      <button id="retreatBtn" class="retreat-btn">帰還</button>
+    </section>
+
+    <section class="upgrade-panel">
+      <div class="upgrade-head">
+        <span>装備強化</span>
+        <div class="upgrade-tools">
+          <strong id="offlineText">オフライン報酬計算中</strong>
+          <button id="resetBtn" type="button">リセット</button>
+        </div>
+      </div>
+      <div id="upgradeList" class="upgrade-list"></div>
+    </section>
+  </main>
+  <div id="clearOverlay" class="clear-overlay" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+    <div class="clear-modal">
+      <span class="clear-kicker">DUNGEON CLEARED</span>
+      <div class="clear-icon">👑</div>
+      <h2 id="clearTitle">竜王を討伐！</h2>
+      <p>深淵の地下25階を突破しました。</p>
+      <div class="clear-stats">
+        <div><span>到達階層</span><strong id="clearFloor">地下25階</strong></div>
+        <div><span>勇者LV</span><strong id="clearLevel">1</strong></div>
+      </div>
+      <button id="continueBtn" type="button">クリア後も探索する</button>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

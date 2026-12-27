@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff1d9">
+  <title>ふわふわパンケーキタワー | MINI PANCAKE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="back" href="../../index.html">← ゲーム一覧</a>
+      <div class="heading"><span class="eyebrow">MINI GAME 84 · STACK & FLIP</span><h1>ふわふわパンケーキタワー</h1><p>ぴったり重ねて、夢のパンケーキタワーを作ろう。</p></div>
+      <div class="sticker">🥞</div>
+    </header>
+    <section class="scorebar">
+      <div><span>STACK</span><strong id="score">0</strong><small>段</small></div>
+      <div class="combo" id="combo">GOOD START!</div>
+      <div class="best"><span>BEST</span><strong id="best">0</strong><small>段</small></div>
+    </section>
+    <section class="bakery">
+      <div class="window"><span>☁️</span><span>☁️</span><span>☁️</span><div class="sun"></div></div>
+      <div class="sign"><span>CAFÉ</span><b>ふわふわ屋さん</b></div>
+      <div class="board" id="board" role="button" tabindex="0" aria-label="パンケーキを落とす">
+        <div class="drop-hint" id="hint">パンケーキを狙ってタップ！<small>SPACE / タップでのせる</small></div>
+        <div class="stack" id="stack"></div>
+        <div class="moving pancake" id="moving"></div>
+        <div class="plate"></div>
+        <div class="table"></div>
+        <div class="plant">🌿</div>
+      </div>
+    </section>
+    <div class="control-row"><p id="message" role="status">動くパンケーキを重ねてみよう。</p><button id="start" type="button">🥞 <span>スタート</span></button></div>
+    <p class="tip">真ん中で重ねると幅をキープしやすいよ！</p>
+    <div class="modal hidden" id="result" role="dialog" aria-modal="true">
+      <div class="result-card"><span class="cake-icon" id="cake-icon">🍯</span><span class="eyebrow">STACK COMPLETE</span><h2 id="result-title">おいしそう！</h2><div class="final"><strong id="final-score">0</strong><span>段</span></div><p id="result-message"></p><button id="again" type="button">もう一度チャレンジ</button></div>
+    </div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

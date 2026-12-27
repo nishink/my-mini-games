@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18122c">
+  <title>星あつめの神経衰弱 | MINI MEMORY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back" href="../../index.html">← ゲーム一覧</a>
+      <div class="brand"><span class="eyebrow">MINI GAME 81 · MEMORY PAIRS</span><h1>星あつめの神経衰弱</h1><p>星座のカードをめくって、8組のペアを見つけよう。</p></div>
+      <button id="restart" class="restart" type="button">↻ <span>新しいゲーム</span></button>
+    </header>
+    <section class="stats" aria-label="ゲーム状況">
+      <div><span>そろったペア</span><strong><b id="pairs">0</b><small> / 8</small></strong></div>
+      <div><span>めくった回数</span><strong id="moves">0</strong></div>
+      <div><span>タイム</span><strong id="time">00:00</strong></div>
+    </section>
+    <div class="progress-track"><span id="progress"></span></div>
+    <p id="message" class="message" role="status" aria-live="polite">カードの位置を覚えて、同じ絵柄をそろえよう。</p>
+    <section class="board" id="board" aria-label="神経衰弱カード"></section>
+    <section class="bottom">
+      <div class="tip"><span>✦</span><div><strong>ちいさなヒント</strong><p>間違えたカードの場所も、次のペア探しの手がかりだよ。</p></div></div>
+      <div class="legend"><i></i>まだ見ていないカード <i class="seen"></i>めくったことがあるカード</div>
+    </section>
+    <div class="modal hidden" id="win" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="win-card"><span class="win-mark">✧</span><span class="eyebrow">ALL CONSTELLATIONS FOUND</span><h2 id="win-title">星座をコンプリート！</h2><p id="result"></p><button id="play-again" type="button">もう一度あそぶ</button></div>
+    </div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

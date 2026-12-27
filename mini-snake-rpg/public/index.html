@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Mini Snake RPG</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../index.html" aria-label="コレクションへ戻る">←</a>
+      <div class="brand">
+        <span class="brand-icon">🐍</span>
+        <div>
+          <span>Snake RPG</span>
+          <small>迷宮の巨蛇</small>
+        </div>
+      </div>
+      <button id="pauseBtn" class="icon-btn" aria-label="ポーズ">Ⅱ</button>
+    </header>
+
+    <section class="status-grid">
+      <div class="status-card">
+        <span>LEVEL</span>
+        <strong id="levelValue">1</strong>
+        <div class="bar"><i id="xpBar"></i></div>
+      </div>
+      <div class="status-card hp-card">
+        <span>HP</span>
+        <strong><b id="hpValue">20</b>/<b id="maxHpValue">20</b></strong>
+        <div class="bar"><i id="hpBar"></i></div>
+      </div>
+      <div class="status-card">
+        <span>ATK</span>
+        <strong id="atkValue">4</strong>
+      </div>
+      <div class="status-card">
+        <span>SCORE</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="stage-header">
+        <span id="floorName">深緑の迷宮・1F</span>
+        <span id="bossLabel">次のボスまで <b id="bossRemaining">10</b> Lv</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="600" height="600"></canvas>
+        <div id="startOverlay" class="overlay active">
+          <div class="dialog">
+            <div class="dialog-icon">🐍</div>
+            <p class="kicker">迷宮探索アクション RPG</p>
+            <h1>SNAKE<br>RPG</h1>
+            <p>オーブと宝箱を集め、レベルを上げてボスを倒そう。</p>
+            <button id="startBtn" class="primary">冒険を始める</button>
+          </div>
+        </div>
+        <div id="pauseOverlay" class="overlay">
+          <div class="dialog compact">
+            <p class="kicker">PAUSED</p>
+            <h1>ポーズ中</h1>
+            <button id="resumeBtn" class="primary">再開する</button>
+          </div>
+        </div>
+        <div id="gameOverOverlay" class="overlay">
+          <div class="dialog compact">
+            <p class="kicker">ADVENTURE END</p>
+            <h1>討伐失敗</h1>
+            <p id="resultText"></p>
+            <button id="retryBtn" class="primary">もう一度挑戦</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom">
+      <div id="log" class="log">迷宮へようこそ。</div>
+      <div id="touchControls" class="touch-controls">
+        <button data-dir="up" aria-label="上">▲</button>
+        <div>
+          <button data-dir="left" aria-label="左">◀</button>
+          <button data-dir="down" aria-label="下">▼</button>
+          <button data-dir="right" aria-label="右">▶</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

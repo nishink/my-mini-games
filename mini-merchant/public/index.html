@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e2119">
+  <title>Mini Merchant — 冒険者の道具屋</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="back" href="../../index.html" aria-label="ゲーム一覧へ戻る">←</a><div><small>旅人が集う街角の店</small><h1>🧺 冒険者の道具屋</h1></div><span class="brand">THE WANDERING SHOP</span></header>
+    <section class="stats"><div><small>所持金</small><strong>🪙 <span id="gold">36</span></strong></div><div><small>接客</small><strong id="customers">0 / 10</strong></div><div><small>評判</small><strong id="reputation">★☆☆☆☆</strong></div><div><small>利益</small><strong id="profit">0 G</strong></div></section>
+    <section class="shop panel">
+      <div class="shop-title"><div><small id="customerType">お客さま 1人目</small><h2 id="customerName">冒険者が来店した！</h2></div><div class="patience"><span>待ち時間</span><b id="patienceText">12</b><div class="patience-track"><i id="patienceBar"></i></div></div></div>
+      <div class="customer-card"><span id="customerIcon" class="customer-icon">🧝</span><div><p id="request">「回復薬が欲しい。いくらかな？」</p><small>予算 <b id="budget">18</b> G · 注文品 <strong id="requested">回復薬</strong></small></div><span class="thought">💭</span></div>
+      <div class="shelf-title"><span>品棚から注文品を選ぼう</span><small>在庫補充は仕入れ値が必要</small></div>
+      <div id="goods" class="goods"></div>
+      <div class="price-row"><span>販売価格</span><button data-price="cheap">お得 <b>80%</b></button><button data-price="normal" class="chosen">定価 <b>100%</b></button><button data-price="high">強気 <b>130%</b></button></div>
+      <button id="sell" class="sell" disabled>商品を選んで販売</button>
+      <p class="keys">品物 1・2・3 ／ Enterで販売 ／ Rで品切れ補充</p>
+      <div id="message" class="message">注文品を確認して販売しよう</div>
+    </section>
+    <section class="ledger panel"><div class="ledger-head"><h2>今日の売上帳</h2><button id="restockAll" class="restock-all">仕入れを確認</button></div><div id="ledger" class="ledger-lines"><p>冒険者を待っています…</p></div></section>
+    <footer>在庫と値段をやりくりして、冒険者の旅を支えよう。</footer>
+  </main>
+  <div id="overlay" class="overlay"><div class="modal"><span class="modal-icon">🏪</span><small>ADVENTURER'S SUPPLY</small><h2 id="modalTitle">今日も商い、始めよう</h2><p id="modalText">10人のお客を接客しよう。注文品を選んで販売価格を決定。高値は予算オーバーで断られることも。補充にはお金が必要。</p><div id="result" class="result"></div><button id="modalBtn">店を開く</button><a href="../../index.html">ゲーム一覧へ戻る</a></div></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ミニロボ・コーディング</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="game"><a class="back" href="../../index.html">← ゲーム一覧へ</a>
+  <header><p class="eyebrow">MINI GAME 87</p><h1>🤖 ミニロボ・コーディング</h1><p>命令ブロックを並べて、ロボットをゴールまで案内しよう。</p></header>
+  <section class="layout"><div class="board-card"><div class="board-title"><span>START</span><b id="message">命令を作ってね</b><span>GOAL</span></div><div id="board" class="board" aria-label="ロボットの迷路"></div></div>
+  <aside><h2>命令ブロック <small id="amount">0 / 20</small></h2><div class="block-buttons">
+    <button data-dir="up">⬆️ 上へ</button><button data-dir="right">➡️ 右へ</button><button data-dir="down">⬇️ 下へ</button><button data-dir="left">⬅️ 左へ</button>
+  </div><h2>プログラム</h2><ol id="program" class="program"><li class="empty">命令を追加しよう</li></ol>
+  <div class="actions"><button id="undo">1つ戻す</button><button id="clear">全消去</button><button id="run" class="primary">▶ 実行</button><button id="retry">↻ リトライ</button></div>
+  <p class="help">順番に進む命令を追加します。迷路の壁にぶつかると停止するよ。キーボードの矢印キーでも追加できます。</p></aside></section>
+</main><script src="main.js"></script></body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3eee4">
+  <title>ぴかぴか！おそうじ隊 | MINI CLEANING</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="back" href="../../index.html">← ゲーム一覧</a>
+      <div class="heading"><span class="eyebrow">MINI GAME 83 · CLEAN UP!</span><h1>ぴかぴか！おそうじ隊</h1><p>汚れた壁をなぞって、45秒でぴっかぴかに！</p></div>
+      <div class="mascot">🧽</div>
+    </header>
+    <section class="dashboard" aria-label="掃除の進行状況">
+      <div class="metric"><span>のこり時間</span><strong class="clock" id="time">45<span>秒</span></strong></div>
+      <div class="clean-stat"><div class="clean-head"><span>壁のきれい度</span><strong id="percent">0%</strong></div><div class="progress"><span id="progress"></span></div></div>
+      <div class="metric right"><span>ピカピカ度</span><strong id="shine">☆☆☆</strong></div>
+    </section>
+    <section class="wall-frame">
+      <div class="wall-caption"><span>🫧 おそうじする壁</span><span id="wall-state">まだまだ汚れてる…</span></div>
+      <div class="wall" id="wall" aria-label="汚れた壁"></div>
+      <div class="floor"><span>🪴</span><span>🪣</span><span>🪴</span></div>
+    </section>
+    <div class="instruction"><span class="sponge">🧼</span><div><strong>スポンジで壁をこすろう！</strong><p>押したままドラッグ / スワイプで汚れを落とせるよ。</p></div><div class="sparkles">✦ ✧ ✦</div></div>
+    <button id="start" class="start" type="button">🧽 <span>おそうじスタート！</span></button>
+    <p class="footnote">時間内に壁をピカピカにできるかな？</p>
+    <div class="modal hidden" id="result" role="dialog" aria-modal="true">
+      <div class="result-card"><span class="result-icon" id="result-icon">✨</span><span class="eyebrow">CLEANING COMPLETE</span><h2 id="result-title">きれいになった！</h2><p id="result-message"></p><button id="again" type="button">もう一度おそうじ</button></div>
+    </div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

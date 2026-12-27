@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#251416">
+  <title>Mini Berserk — 怒りの闘技場</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="back" href="../../index.html" aria-label="ゲーム一覧へ戻る">←</a><div><small>怒りを力に変えろ</small><h1>🔥 怒りの闘技場</h1></div><span class="brand">BERSERKER'S PIT</span></header>
+    <section class="stats"><div><small>体力</small><strong id="hpText">100 / 100</strong><div class="meter"><b id="hpBar"></b></div></div><div><small>撃破</small><strong id="kills">0 / 3</strong></div><div><small>コンボ</small><strong id="combo">0</strong></div></section>
+    <section class="arena panel">
+      <div class="arena-head"><span id="roundTag">ROUND 1</span><span id="enemyIntent">敵の反撃まで <b>3</b></span></div>
+      <div class="duel">
+        <div class="fighter hero"><span id="heroIcon">🪓</span><strong>あなた</strong><small>狂戦士</small></div>
+        <div class="impact" id="impact">VS</div>
+        <div class="fighter foe"><span id="foeIcon">👺</span><strong id="foeName">洞窟ゴブリン</strong><small>敵 <b id="foeHp">40 / 40</b></small></div>
+      </div>
+      <div class="enemy-meter"><span>敵の体力</span><div class="hpbar"><i id="foeBar"></i></div></div>
+      <div class="rage"><div class="rage-label"><span>💢 怒りゲージ</span><b id="rageText">0%</b></div><div class="rage-track"><i id="rageBar"></i><em>暴走可能</em></div></div>
+      <div id="feed" class="feed">殴って怒りを溜めろ！</div>
+    </section>
+    <section class="controls">
+      <button id="attack" class="attack"><span>👊</span><strong>連打</strong><small>怒り +12 · Space</small></button>
+      <button id="berserk" class="berserk" disabled><span>💥</span><strong>暴走</strong><small>怒り100 · Enter</small></button>
+      <button id="dodge" class="dodge"><span>💨</span><strong>回避</strong><small>次の攻撃を軽減 · Shift</small></button>
+    </section>
+    <p class="hint">通常攻撃で怒りを最大まで溜め、敵の反撃は回避して必殺の一撃を叩き込もう。</p>
+    <footer>操作: タップ / クリック または キーボード Space・Enter・Shift</footer>
+  </main>
+  <div id="overlay" class="overlay"><div class="modal"><span class="modal-icon">🔥</span><small>THE BERSERKER PIT</small><h2 id="modalTitle">怒りを解き放て</h2><p id="modalText">連打で怒りを溜めて暴走攻撃。敵の反撃は回避しよう。3体を倒せば闘技場制覇。</p><div id="result" class="result"></div><button id="modalBtn">闘技場に入る</button><a href="../../index.html">ゲーム一覧へ戻る</a></div></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

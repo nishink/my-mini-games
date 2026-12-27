@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071d2b">
+  <title>月明かりの釣り場 | MINI FISHING</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="back" href="../../index.html">← ゲーム一覧</a>
+      <div class="brand"><span class="eyebrow">MINI GAME 80 · LAKE SIDE</span><h1>月明かりの釣り場</h1><p>ウキが沈んだ、その一瞬を見逃すな。</p></div>
+      <div class="catch-count"><strong id="caught">0</strong><span>匹</span></div>
+    </header>
+    <section class="lake-card" aria-label="釣り場">
+      <div class="sky"><span class="moon">◌</span><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><div class="distant-mountain"></div></div>
+      <div class="water"><div class="reflection"></div><div class="bobber" id="bobber" aria-hidden="true"><i></i></div><div class="ripples" id="ripples"></div><span class="water-label">静かな湖面</span></div>
+      <div class="shore"></div>
+    </section>
+    <section class="status-row" aria-live="polite">
+      <div class="status-icon" id="status-icon">🎣</div>
+      <div class="status-copy"><strong id="status-title">今夜の釣りを始めよう</strong><span id="message">水深を選んで、湖に糸を垂らしてみよう。</span></div>
+      <div class="timer" id="timer" aria-label="アタリの残り時間"></div>
+    </section>
+    <section class="controls">
+      <div class="depth-picker"><span class="control-label">釣る深さ</span><div class="depth-options" role="group" aria-label="釣る深さ">
+        <button class="depth active" data-depth="shallow" type="button"><span>☀️</span>浅瀬</button>
+        <button class="depth" data-depth="middle" type="button"><span>🌙</span>中層</button>
+        <button class="depth" data-depth="deep" type="button"><span>🌊</span>深場</button>
+      </div></div>
+      <button id="action" class="action" type="button"><span id="action-icon">🎣</span><span id="action-text">キャスト</span><kbd>SPACE</kbd></button>
+    </section>
+    <section class="book">
+      <div class="book-heading"><div><span class="eyebrow">FISH COLLECTION</span><h2>魚図鑑</h2></div><span id="progress">0 / 6</span></div>
+      <div class="fish-grid" id="fish-grid"></div>
+      <div class="complete-banner hidden" id="complete">🌟 図鑑コンプリート！ 月夜の名釣り師！</div>
+    </section>
+    <footer>魚の種類は釣る深さで変わるよ · ひと休みしたら、またキャスト！</footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

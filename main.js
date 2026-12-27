@@ -576,6 +576,247 @@ const games = [
         description: "ビートに同期して回転する光のロープをジャンプ！加速するBPMや逆回転・ダブルダッチを攻略してフィーバーを繋ぐリズム縄跳びアクション。",
         icon: "⚡",
         path: "mini-jump-rope/public/index.html"
+    },
+    // 第9期: RPGバリエーション
+    {
+        id: "mini-snake-rpg",
+        title: "Snake RPG",
+        phase: "phase9",
+        description: "スネークの成長と探索に敵バトル、レベルアップ、宝箱、ボス戦を組み合わせたRPGアクション。",
+        icon: "🐍",
+        path: "mini-snake-rpg/public/index.html"
+    },
+    {
+        id: "mini-monster",
+        title: "Monster",
+        phase: "phase9",
+        description: "野生モンスターを探索・観察して捕獲！タイプ違いの仲間を育て、レベル10で進化させるモンスター育成RPG。",
+        icon: "🧬",
+        path: "mini-monster/public/index.html"
+    },
+    {
+        id: "mini-dungeon-id",
+        title: "Dungeon Idle",
+        phase: "phase9",
+        description: "勇者がダンジョンを自動攻略！放置とオフライン報酬、装備強化で深い階層を目指す放置型RPG。",
+        icon: "🏰",
+        path: "mini-dungeon-id/public/index.html"
+    },
+    {
+        id: "mini-blacksmith",
+        title: "Blacksmith",
+        phase: "phase9",
+        description: "揺れるタイミングゲージに合わせて武器を鍛造！判定精度で品質と報酬が変わるリズムゲーム。",
+        icon: "⚒️",
+        path: "mini-blacksmith/public/index.html"
+    },
+    {
+        id: "mini-library",
+        title: "Library",
+        phase: "phase9",
+        description: "魔法書の紋章を見極めて炎・水・森の書架へ分類！コンボと時間ボーナスで知識記録を伸ばすスピードパズル。",
+        icon: "📚",
+        path: "mini-library/public/index.html"
+    },
+    {
+        id: "mini-graveyard",
+        title: "Graveyard",
+        phase: "phase9",
+        description: "墓地のアンデッドを育て、侵入する勇者を迎え撃つリバース・タワーディフェンス。",
+        icon: "🪦",
+        path: "mini-graveyard/public/index.html"
+    },
+    {
+        id: "mini-healer",
+        title: "Healer",
+        phase: "phase9",
+        description: "攻撃手段を持たないヒーラーとして回復と支援を使い分け、勇者の一行を勝利へ導く。",
+        icon: "💚",
+        path: "mini-healer/public/index.html"
+    },
+    {
+        id: "mini-berserk",
+        title: "Berserk",
+        phase: "phase9",
+        description: "敵の攻撃を受けて怒りを蓄え、限界突破の一撃を叩き込むアクションゲーム。",
+        icon: "😡",
+        path: "mini-berserk/public/index.html"
+    },
+    {
+        id: "mini-merchant",
+        title: "Merchant",
+        phase: "phase9",
+        description: "冒険者の旅支度を観察して道具を仕入れ、注文に合わせて販売する商店経営ゲーム。",
+        icon: "🛍️",
+        path: "mini-merchant/public/index.html"
+    },
+    {
+        id: "mini-fishing",
+        title: "Fishing",
+        phase: "phase10",
+        description: "水面の合図を見極めて釣り上げ、魚図鑑のコンプリートを目指そう。",
+        icon: "🎣",
+        path: "mini-fishing/public/index.html"
+    },
+    {
+        id: "mini-memory",
+        title: "Memory",
+        phase: "phase10",
+        description: "カードをめくってペアを揃える神経衰弱。少ない手数と素早い判断で記録更新。",
+        icon: "🃏",
+        path: "mini-memory/public/index.html"
+    },
+    {
+        id: "mini-rhythm",
+        title: "Rhythm",
+        phase: "phase10",
+        description: "流れてくるビートに合わせてボタンを押し、コンボと判定精度を伸ばそう。",
+        icon: "🎵",
+        path: "mini-rhythm/public/index.html"
+    },
+    {
+        id: "mini-cleaning",
+        title: "Cleaning",
+        phase: "phase10",
+        description: "制限時間内に壁の汚れを見つけてタップ！隅々まで磨いて清掃率100%を目指す。",
+        icon: "🧽",
+        path: "mini-cleaning/public/index.html"
+    },
+    {
+        id: "mini-pancake",
+        title: "Pancake",
+        phase: "phase10",
+        description: "左右に揺れるパンケーキをぴったり重ね、崩さず高く積み上げよう。",
+        icon: "🥞",
+        path: "mini-pancake/public/index.html"
+    },
+    {
+        id: "mini-drawing",
+        title: "Drawing",
+        phase: "phase10",
+        description: "画面に描いた線を足場や橋にして、物理オブジェクトをゴールへ導くパズル。",
+        icon: "✏️",
+        path: "mini-drawing/public/index.html"
+    },
+    {
+        id: "mini-shadow",
+        title: "Shadow",
+        phase: "phase10",
+        description: "特徴的な影のシルエットから正体を推理する観察クイズ。",
+        icon: "🌘",
+        path: "mini-shadow/public/index.html"
+    },
+    {
+        id: "mini-coding",
+        title: "Coding",
+        phase: "phase10",
+        description: "命令ブロックを並べてロボットを動かし、障害物を避けてゴールへ導こう。",
+        icon: "🤖",
+        path: "mini-coding/public/index.html"
+    },
+    {
+        id: "mini-math",
+        title: "Math",
+        phase: "phase10",
+        description: "制限時間内に次々出題される計算問題へ答え、連続正解をつなぐ脳トレ。",
+        icon: "➗",
+        path: "mini-math/public/index.html"
+    },
+    {
+        id: "mini-flag",
+        title: "Flag",
+        phase: "phase10",
+        description: "世界各国の国旗を見分けて国名を当てるクイズ。全問正解を目指そう。",
+        icon: "🏳️",
+        path: "mini-flag/public/index.html"
+    },
+    {
+        id: "mini-sky",
+        title: "Sky",
+        phase: "phase10",
+        description: "星座の星を順番につないで夜空に星々の物語を描くパズル。",
+        icon: "✨",
+        path: "mini-sky/public/index.html"
+    },
+    {
+        id: "mini-pizza",
+        title: "Pizza",
+        phase: "phase10",
+        description: "注文票を見ながらトッピングを正しく配置し、焼きたてピザを完成させよう。",
+        icon: "🍕",
+        path: "mini-pizza/public/index.html"
+    },
+    {
+        id: "mini-waiter",
+        title: "Waiter",
+        phase: "phase10",
+        description: "テーブルの注文を覚えて料理を運び、忙しいレストランを切り盛りする配膳ゲーム。",
+        icon: "🍽️",
+        path: "mini-waiter/public/index.html"
+    },
+    {
+        id: "mini-balance",
+        title: "Balance",
+        phase: "phase10",
+        description: "傾く台の重心を読みながらブロックを積み、崩れる前に高さを伸ばそう。",
+        icon: "⚖️",
+        path: "mini-balance/public/index.html"
+    },
+    {
+        id: "mini-search",
+        title: "Search",
+        phase: "phase10",
+        description: "散らかった部屋の中から指定されたアイテムを探し出す観察ゲーム。",
+        icon: "🔎",
+        path: "mini-search/public/index.html"
+    },
+    {
+        id: "mini-color",
+        title: "Color",
+        phase: "phase10",
+        description: "色見本を色相のグラデーション順に並べ替えて感覚を研ぎ澄ませよう。",
+        icon: "🎨",
+        path: "mini-color/public/index.html"
+    },
+    {
+        id: "mini-pop",
+        title: "Pop",
+        phase: "phase10",
+        description: "次々現れる泡を割ってコンボをつなぐ、気軽で爽快なリラックスゲーム。",
+        icon: "🫧",
+        path: "mini-pop/public/index.html"
+    },
+    {
+        id: "mini-weather",
+        title: "Weather",
+        phase: "phase10",
+        description: "雲を動かして雨を畑へ届け、作物を元気に育てる天気パズル。",
+        icon: "🌦️",
+        path: "mini-weather/public/index.html"
+    },
+    {
+        id: "mini-pet",
+        title: "Pet",
+        phase: "phase10",
+        description: "ごはんや遊びでデジタルペットのお世話をして、成長を見守ろう。",
+        icon: "🐾",
+        path: "mini-pet/public/index.html"
+    },
+    {
+        id: "mini-capsule",
+        title: "Capsule",
+        phase: "phase10",
+        description: "カプセルトイを回してコレクションを集めるワクワクのガチャゲーム。",
+        icon: "🧸",
+        path: "mini-capsule/public/index.html"
+    },
+    {
+        id: "mini-evolution",
+        title: "Evolution",
+        phase: "phase10",
+        description: "同じ生物を合体させて進化させ、限られた盤面で究極種を目指すパズル。",
+        icon: "🧬",
+        path: "mini-evolution/public/index.html"
     }
 ];
 

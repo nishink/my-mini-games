@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ミニおえかき物理</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <a class="back" href="../../index.html">← ゲーム一覧へ</a>
+    <header><div><p class="eyebrow">MINI GAME 85</p><h1>✏️ ミニおえかき物理</h1><p>描いた線を足場にして、ボールを星まで運ぼう！</p></div>
+      <div class="stats"><span id="status">線を描いてね</span><b>線 <span id="lineCount">0</span> 本</b></div>
+    </header>
+    <section class="board-wrap"><canvas id="board" aria-label="線を描いてボールをゴールへ導くゲーム"></canvas></section>
+    <div class="controls"><button id="start" class="primary">▶ スタート</button><button id="reset">↻ 描き直す</button><span>ドラッグで線を描く · Spaceで開始 · Rでリセット</span></div>
+    <p class="hint">ヒント：線を何本かつなげて、ボールの道を作ろう。</p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
