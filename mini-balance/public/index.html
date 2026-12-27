@@ -1,8 +1,48 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8f4fa"><title>ゆらゆらバランス - Mini Balance</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="shell"><header><div><p class="eyebrow">MINI GAME 93</p><h1>⚖️ ゆらゆらバランス</h1><p class="subtitle">重さを見極めて、板の上にそっと積もう。</p></div><a class="back" href="../../index.html">一覧へ戻る</a></header>
-<section class="card"><div class="stats"><span id="progress">のせた数 <b>0 / 5</b></span><span id="status">板は安定中</span></div><p id="message" role="status">オブジェクトを選んで、置く位置を決めよう。</p>
-<div class="scene" id="scene"><div id="stack" class="stack"></div><div id="plank" class="plank"></div><div class="fulcrum"></div></div>
-<div class="items"><h2>のせるもの</h2><div id="choices" class="choices"></div></div>
-<div class="placement"><span>置く位置：</span><button data-side="-1">左</button><button data-side="0">中央</button><button data-side="1">右</button><button id="place" class="primary" disabled>そっと置く</button></div>
-<button id="restart" class="quiet">↻ もう一度</button></section><p class="tip">左右にバランスよく置こう。かたむき過ぎると崩れちゃう！</p></main><script src="main.js"></script></body></html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e8f4fa">
+  <title>ゆらゆらバランス - Mini Balance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">MINI GAME 93</p>
+        <h1>⚖️ ゆらゆらバランス</h1>
+        <p class="subtitle">重さと位置を見極めて、左右のバランスを取ろう。</p>
+      </div>
+      <a class="back" href="../../index.html">一覧へ戻る</a>
+    </header>
+    <section class="card">
+      <div class="stats">
+        <span id="progress">のせた数 <b>0 / 5</b></span>
+        <span id="status">板は安定中</span>
+      </div>
+      <p id="message" role="status">5つ全部を積み、左右に少なくとも1つずつ置こう。中央は1つまで！</p>
+      <div class="scene" id="scene">
+        <div id="stack" class="stack"></div>
+        <div id="plank" class="plank"></div>
+        <div class="fulcrum"></div>
+      </div>
+      <div class="items">
+        <h2>のせるもの</h2>
+        <div id="choices" class="choices"></div>
+      </div>
+      <div class="placement">
+        <span>置く位置：</span>
+        <button data-side="-1">左</button>
+        <button data-side="0">中央 (1つ)</button>
+        <button data-side="1">右</button>
+        <button id="place" class="primary" disabled>そっと置く</button>
+      </div>
+      <button id="restart" class="quiet">↻ もう一度</button>
+    </section>
+    <p class="tip">中央に置けるのは1つだけ。5つすべてを積み、左右に少なくとも1つずつ置こう。</p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
